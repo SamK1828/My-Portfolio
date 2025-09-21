@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Samarth Kalegaonkar | Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/images/icon2.png"
+      class="circle-icon"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="/css/portfolio-style.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="#">
+          <img src="/images/icon.png" alt="Logo" class="portfolio-logo me-2" />
+          Portfolio.
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#projects">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#achievements">Achievements</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#resume">Resume</a>
+            </li>
+          </ul>
+        </div>
+        <!-- <div class="theme-toggle text-light" onclick="toggleTheme()">
+          <i class="fas fa-adjust"></i>
+        </div> -->
+      </div>
+    </nav>
+
+    <section class="hero-section" id="home">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-7 text-white home-info ">
+            <h1 class="display-4 fw-bold">
+              <span class="text-primary">Samarth Kalegaonkar</span>
+            </h1>
+            <h2 class="animated-role ">
+              I am a
+              <span style="--i:4" class="text-primary" data-text="Java Full Stack Developer.">Java Full Stack Developer.</span>
+              <span style="--i:3" class="text-primary" data-text="Software Engineer.">Software Engineer.</span>
+              <span style="--i:2" class="text-primary" data-text="Problem Solver.">Problem Solver.</span>
+              <span style="--i:1" class="text-primary" data-text="Tech Enthusiast.">Tech Enthusiast.</span>
+            </h2>
+            <p class="mb-4">
+              Passionate about solving real-world problems with creative code
+              and modern tech.
+            </p>
+            <a href="#resume" class="btn btn-primary me-3">Hire Me</a>
+            <a
+              href="mailto:kalegaonkarsamarth@gmail.com"
+              class="btn btn-outline-light"
+              >Let's Talk</a
+            >
+
+            <div class="mt-4">
+              <a
+                href="/files/SamarthDeelipKalegaonkarResume.pdf"
+                download
+                class="btn btn-success me-3"
+              >
+                <i class="fas fa-download"></i> Download CV
+              </a>
+              <a
+                href="https://github.com/SamK1828"
+                class="btn-circle"
+                target="_blank"
+              >
+                <i class="fab fa-github"></i>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/samarth-kalegaonkar/"
+                class="btn-circle"
+                target="_blank"
+              >
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="mailto:kalegaonkarsamarth@gmail.com" class="btn-circle">
+                <i class="fas fa-envelope"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-md-5 d-none d-md-block text-center">
+            <!-- <div class="hero-img-container">
+              <img
+                src="/images/profile-shadow.png"
+                alt="Samarth Kalegaonkar"
+                class="img-fluid hero-img"
+              />
+            </div> -->
+            <div class="home-img">
+              <div class="img-box">
+                <div class="img-item">
+                  <img
+                    src="/images/profile-shadow.png"
+                    alt="Samarth Kalegaonkar"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bars-animation">
+        <div class="bar" style="--i: 6"></div>
+        <div class="bar" style="--i: 5"></div>
+        <div class="bar" style="--i: 4"></div>
+        <div class="bar" style="--i: 3"></div>
+        <div class="bar" style="--i: 2"></div>
+        <div class="bar" style="--i: 1"></div>
+      </div>
+    </section>
+    <!-- ================== ABOUT SECTION ================== -->
+    <!-- <section id="about" class="py-5 bg-dark text-white">
+      <div class="container">
+        <h2 class="text-center mb-4 text-primary">About Me</h2>
+        <p class="lead text-center">
+          I’m Samarth Kalegaonkar, a passionate Java Full Stack Developer.
+          Skilled in Java, Spring Boot, MySQL, HTML, CSS, JavaScript, and
+          Bootstrap. I love building scalable and creative solutions that solve
+          real-world problems.
+        </p>
+      </div>
+    </section> -->
+
+    <!-- ================== ABOUT SECTION ================== -->
+    <section id="about" class="py-5 bg-dark text-white">
+      <div class="container">
+        <h2 class="text-center mb-5 text-primary">About Me</h2>
+        <div class="row align-items-stretch g-4">
+          <!-- LEFT: Career Highlights -->
+          <div class="col-lg-6">
+            <div
+              class="p-4 h-100 rounded-4 shadow"
+              style="background: linear-gradient(145deg, #0f2027, #203a43)"
+            >
+              <h4 class="mb-3 text-info">
+                <i class="fas fa-star text-warning me-2"></i>Career Highlights
+              </h4>
+              <ul class="list-unstyled">
+                <li>
+                  <i class="fas fa-check text-purple me-2"></i> Final year
+                  Computer Engineering student
+                </li>
+                <li>
+                  <i class="fas fa-check text-purple me-2"></i> Strong
+                  foundation in Java & Spring Boot
+                </li>
+                <li>
+                  <i class="fas fa-check text-purple me-2"></i> Focused on
+                  full-stack development
+                </li>
+                <li>
+                  <i class="fas fa-check text-purple me-2"></i> Self-learner &
+                  tech community contributor
+                </li>
+                <li>
+                  <i class="fas fa-check text-purple me-2"></i> Strong interest
+                  in building local IT opportunities
+                </li>
+              </ul>
+              <p class="mt-4 text-info fst-italic">
+                “My goal is to leverage technology to create innovative
+                solutions that address real-world problems ”
+              </p>
+            </div>
+          </div>
+
+          <!-- RIGHT: Developer Info -->
+          <div class="col-lg-6 right-box">
+            <div class="h-100 px-2 px-md-3">
+              <h3 class="text-info fw-bold">Java Full Stack Developer</h3>
+              <p class="fst-italic">
+                Computer Engineering graduate passionate about building clean,
+                maintainable apps.
+              </p>
+
+              <div class="row">
+                <!-- Column 1 -->
+                <div class="col-12 col-sm-6">
+                  <ul class="list-unstyled about-info">
+                    <li>
+                      <strong>🎂 Birthday:</strong> <span>15 May 2001</span>
+                    </li>
+                    <li><strong>📞 Phone:</strong> <span>7020582099</span></li>
+                    <li>
+                      <strong>📍 City:</strong>
+                      <span>Chh. Sambhajinagar</span>
+                    </li>
+                    <li>
+                      <strong>💻 GitHub:</strong>
+                      <a href="https://github.com/SamK1828" target="_blank"
+                        >SamK1828</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Column 2 -->
+                <div class="col-12 col-sm-6 mt-3 mt-sm-0">
+                  <ul class="list-unstyled about-info">
+                    <li>
+                      <strong>🎓 Degree:</strong> <span>BE Computer</span>
+                    </li>
+                    <li>
+                      <strong>📧 Email:</strong>
+                      <a href="mailto:kalegaonkarsamarth@gmail.com"
+                        >kalegaonkarsamarth@gmail.com</a
+                      >
+                    </li>
+                    <li>
+                      <strong>🌐 Portfolio:</strong>
+                      <a
+                        href="https://samarth-portfolio.netlify.app"
+                        target="_blank"
+                        >samarth-portfolio.netlify.app</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <p class="mt-3">
+                Open to full-time backend / full-stack roles. Let’s build
+                something meaningful together!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ================== PROJECTS SECTION ================== -->
+    <section id="projects" class="py-5">
+      <div class="container">
+        <h2 class="text-center mb-4 text-primary">Projects</h2>
+        <div class="row">
+          <!-- Project 1 -->
+          <div class="col-md-6 mb-4">
+            <div class="card bg-dark text-white h-100">
+              <div class="card-body">
+                <h5 class="card-title">
+                  <i class="fas fa-code"></i> Smart Contact Manager
+                </h5>
+                <p class="card-text">
+                  A full-stack Spring Boot web app with user login, contacts
+                  CRUD, and Bootstrap UI.
+                </p>
+                <p>
+                  <strong>Tech Stack:</strong> Java, Spring Boot, Thymeleaf,
+                  MySQL, Bootstrap
+                </p>
+                <a
+                  href="https://github.com/SamK1828/Smart-Contact-Manager"
+                  class="btn btn-outline-light btn-sm"
+                  target="_blank"
+                  >View on GitHub</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="col-md-6 mb-4">
+            <div class="card bg-dark text-white h-100">
+              <div class="card-body">
+                <h5 class="card-title">
+                  <i class="fas fa-database"></i> Student Management System
+                </h5>
+                <p class="card-text">
+                  Console-based Java application using JDBC for student records.
+                </p>
+                <p><strong>Tech Stack:</strong> Java, JDBC, MySQL</p>
+                <a
+                  href="https://github.com/SamK1828/Student-Management-System"
+                  class="btn btn-outline-light btn-sm"
+                  target="_blank"
+                  >View on GitHub</a
+                >
+              </div>
+            </div>
+          </div>
+          <!-- Project 3 -->
+          <div class="col-md-6 mb-4">
+            <div class="card bg-dark text-white h-100">
+              <div class="card-body">
+                <h5 class="card-title">
+                  <i class="fas fa-database"></i> Student Management System
+                </h5>
+                <p class="card-text">
+                  Console-based Java application using JDBC for student records.
+                </p>
+                <p><strong>Tech Stack:</strong> Java, JDBC, MySQL</p>
+                <a
+                  href="https://github.com/SamK1828/Student-Management-System"
+                  class="btn btn-outline-light btn-sm"
+                  target="_blank"
+                  >View on GitHub</a
+                >
+              </div>
+            </div>
+          </div>
+          <!-- Project 4 -->
+          <div class="col-md-6 mb-4">
+            <div class="card bg-dark text-white h-100">
+              <div class="card-body">
+                <h5 class="card-title">
+                  <i class="fas fa-database"></i> Student Management System
+                </h5>
+                <p class="card-text">
+                  Console-based Java application using JDBC for student records.
+                </p>
+                <p><strong>Tech Stack:</strong> Java, JDBC, MySQL</p>
+                <a
+                  href="https://github.com/SamK1828/Student-Management-System"
+                  class="btn btn-outline-light btn-sm"
+                  target="_blank"
+                  >View on GitHub</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Add more project cards here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================== ACHIEVEMENTS & CERTIFICATIONS ================== -->
+    <section id="achievements" class="py-5 bg-dark text-white">
+      <div class="container">
+        <h2 class="text-center mb-4 text-primary">
+          Achievements & Certifications
+        </h2>
+
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item bg-dark text-white">
+            ✅ <strong>NPTEL - Programming in Java</strong>
+            <a
+              href="https://archive.nptel.ac.in/noc/Ecertificate/?q=..."
+              target="_blank"
+              class="btn btn-success ms-3"
+              >View Certificate</a
+            >
+          </li>
+          <li class="list-group-item bg-dark text-white">
+            ✅ <strong>Problem Solving through Programming in C</strong>
+            <a
+              href="https://archive.nptel.ac.in/noc/Ecertificate/?q=..."
+              target="_blank"
+              class="btn btn-success ms-3"
+              >View Certificate</a
+            >
+          </li>
+          <li class="list-group-item bg-dark text-white">
+            ✅ <strong>Cloud Computing</strong>
+            <a
+              href="https://archive.nptel.ac.in/noc/Ecertificate/?q=..."
+              target="_blank"
+              class="btn btn-success ms-3"
+              >View Certificate</a
+            >
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2025 Samarth Kalegaonkar. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- <script>
+      const roles = [
+        "Java Full Stack Developer.",
+        "Software Engineer.",
+        "Problem Solver.",
+        "Tech Enthusiast.",
+      ];
+      let index = 0,
+        charIndex = 0;
+      const typingSpeed = 100;
+      const pauseBetween = 1500;
+      const roleElement = document.getElementById("typing-role");
+
+      function typeRole() {
+        if (charIndex < roles[index].length) {
+          roleElement.textContent += roles[index].charAt(charIndex++);
+          setTimeout(typeRole, typingSpeed);
+        } else {
+          setTimeout(() => {
+            roleElement.textContent = "";
+            charIndex = 0;
+            index = (index + 1) % roles.length;
+            typeRole();
+          }, pauseBetween);
+        }
+      }
+
+      function toggleTheme() {
+        document.body.classList.toggle("light-mode");
+      }
+
+      window.onload = typeRole;
+    </script> -->
+  </body>
+</html>
