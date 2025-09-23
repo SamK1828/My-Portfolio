@@ -503,19 +503,22 @@
           </div> -->
 
           <!-- Example: Add more skills here and they will automatically arrange in 3-column layout -->
-          
-            <div class="skill-card">
-                <div class="skill-icon react-skill">
-                    <i class="fab fa-react"></i>
-                </div>
-                <h4>React.js</h4>
-                <p>Modern frontend framework for building interactive user interfaces and single-page applications</p>
-                <div class="skill-bar">
-                    <div class="skill-progress" data-skill="70"></div>
-                </div>
-                <div class="skill-percentage">60%</div>
+
+          <div class="skill-card">
+            <div class="skill-icon react-skill">
+              <i class="fab fa-react"></i>
             </div>
-            <!--
+            <h4>React.js</h4>
+            <p>
+              Modern frontend framework for building interactive user interfaces
+              and single-page applications
+            </p>
+            <div class="skill-bar">
+              <div class="skill-progress" data-skill="70"></div>
+            </div>
+            <div class="skill-percentage">60%</div>
+          </div>
+          <!--
             <div class="skill-card">
                 <div class="skill-icon docker-skill">
                     <i class="fab fa-docker"></i>
@@ -542,7 +545,7 @@
           </p>
         </div>
         <div class="projects-grid">
-          <div class="project-card featured">
+          <!-- <div class="project-card featured">
             <div class="project-image">
               <div class="project-overlay">
                 <div class="project-links">
@@ -592,17 +595,143 @@
                 </div>
               </div>
             </div>
-          </div>
+          </div> -->
+          <!-- ENHANCED PROJECT CARD - Replace one of your existing project cards with this -->
 
+          <div class="project-card featured">
+            <div class="project-image">
+              <div class="project-overlay">
+                <div class="project-links">
+                  <!-- GitHub Link -->
+                  <a
+                    href="https://github.com/SamK1828/Smart-Contact-Manager"
+                    class="project-link github-link"
+                    target="_blank"
+                    title="View Source Code"
+                  >
+                    <i class="fab fa-github"></i>
+                  </a>
+                  <!-- Live Project Link -->
+                  <a
+                    href="https://your-smart-contact-manager.herokuapp.com"
+                    class="project-link live-link"
+                    target="_blank"
+                    title="View Live Project"
+                  >
+                    <i class="fas fa-external-link-alt"></i>
+                  </a>
+                </div>
+              </div>
+              <div class="project-icon">
+                <i class="fas fa-address-book"></i>
+              </div>
+              <!-- Project Status Badge -->
+              <div class="project-status-badge demo-badge">
+                <i class="fas fa-circle"></i>
+                <span>In Progress</span>
+              </div>
+            </div>
+
+            <div class="project-content">
+              <div class="project-header">
+                <div class="project-title-section">
+                  <h3>Smart Contact Manager</h3>
+                  <span class="project-status featured-project">Featured</span>
+                </div>
+                <!-- Quick Action Links -->
+                <div class="project-quick-actions">
+                  <a
+                    href="https://github.com/SamK1828/Smart-Contact-Manager"
+                    class="quick-action-btn github-btn"
+                    target="_blank"
+                    title="GitHub Repository"
+                  >
+                    <i class="fab fa-github"></i>
+                  </a>
+                  <a
+                    href="#"
+                    class="quick-action-btn live-btn"
+                    target="_blank"
+                    title="Live Demo"
+                  >
+                    <i class="fas fa-rocket"></i>
+                  </a>
+                </div>
+              </div>
+
+              <p>
+                A comprehensive full-stack Spring Boot application featuring
+                user authentication, contact management with CRUD operations,
+                secure data handling, and responsive Bootstrap UI. Implements
+                modern web security practices.
+              </p>
+
+              <!-- Project Features -->
+              <div class="project-features">
+                <div class="feature-item">
+                  <i class="fas fa-shield-alt"></i>
+                  <span>Secure Authentication</span>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-database"></i>
+                  <span>CRUD Operations</span>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-mobile-alt"></i>
+                  <span>Responsive Design</span>
+                </div>
+              </div>
+
+              <div class="tech-stack">
+                <span class="tech-tag java-tag">Java</span>
+                <span class="tech-tag spring-tag">Spring Boot</span>
+                <span class="tech-tag thymeleaf-tag">Thymeleaf</span>
+                <span class="tech-tag mysql-tag">MySQL</span>
+                <span class="tech-tag bootstrap-tag">Bootstrap</span>
+              </div>
+
+              <!-- Project Links Section -->
+              <!-- <div class="project-actions">
+                <a
+                  href="https://github.com/SamK1828/Smart-Contact-Manager"
+                  class="project-action-btn github-action"
+                  target="_blank"
+                >
+                  <i class="fab fa-github"></i>
+                  <span>View Code</span>
+                </a>
+                <a
+                  href="https://your-smart-contact-manager.herokuapp.com"
+                  class="project-action-btn live-action"
+                  target="_blank"
+                >
+                  <i class="fas fa-external-link-alt"></i>
+                  <span>Live Demo</span>
+                </a>
+              </div> -->
+
+              <!-- Project Stats (Optional) -->
+              <div class="project-stats">
+                <div class="stat">
+                  <i class="fas fa-star"></i>
+                  <span>Full Stack</span>
+                </div>
+                <div class="stat">
+                  <i class="fas fa-shield-alt"></i>
+                  <span>Secure</span>
+                </div>
+                <div class="stat deployment-status">
+                  <i class="fas fa-cloud"></i>
+                  <span>Deployed</span>
+                </div>
+              </div>
+            </div>
+          </div>
           <div class="project-card">
             <div class="project-image">
               <div class="project-overlay">
                 <div class="project-links">
-                  <a
-                    href=""
-                    class="project-link"
-                    target="_blank"
-                  >
+                  <a href="" class="project-link" target="_blank">
                     <i class="fab fa-github"></i>
                   </a>
                 </div>
@@ -616,10 +745,10 @@
                 <h3>Potato Leaf Disease Detection</h3>
               </div>
               <p>
-                Developed a machine learning model using Python and TensorFlow to
-                accurately detect and classify potato leaf diseases from images,
-                achieving high accuracy and aiding farmers in early disease
-                management.
+                Developed a machine learning model using Python and TensorFlow
+                to accurately detect and classify potato leaf diseases from
+                images, achieving high accuracy and aiding farmers in early
+                disease management.
               </p>
               <div class="tech-stack">
                 <span class="tech-tag python-tag">Python</span>
@@ -738,7 +867,9 @@
                 <!-- <span class="tech-tag java-tag">Java</span> -->
                 <span class="tech-tag python-tag">Python</span>
                 <span class="tech-tag opencv-tag">OpenCV</span>
-                <span class="tech-tag face-recognition-tag">Face Recognition</span>
+                <span class="tech-tag face-recognition-tag"
+                  >Face Recognition</span
+                >
                 <span class="tech-tag attendance-tag">Attendance</span>
                 <span class="tech-tag ai-tag">Machine Learning</span>
               </div>
