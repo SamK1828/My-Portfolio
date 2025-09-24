@@ -112,8 +112,9 @@ body {
   );
   background-size: 200% 200%;
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   animation: gradientShift 3s ease-in-out infinite;
 }
 
@@ -949,6 +950,8 @@ body {
     var(--primary-color),
     var(--secondary-color)
   );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
