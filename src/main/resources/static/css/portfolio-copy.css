@@ -75,28 +75,27 @@ body {
   height: 100%;
   z-index: -1;
   opacity: 0.03;
-  background: radial-gradient(
-      circle at 25% 25%,
+  background: radial-gradient(circle at 25% 25%,
       var(--primary-color) 0%,
-      transparent 50%
-    ),
-    radial-gradient(
-      circle at 75% 75%,
+      transparent 50%),
+    radial-gradient(circle at 75% 75%,
       var(--secondary-color) 0%,
-      transparent 50%
-    ),
+      transparent 50%),
     radial-gradient(circle at 50% 50%, var(--accent-color) 0%, transparent 50%);
   animation: backgroundFloat 20s ease-in-out infinite;
 }
 
 @keyframes backgroundFloat {
+
   0%,
   100% {
     transform: translateY(0) rotate(0deg);
   }
+
   33% {
     transform: translateY(-20px) rotate(1deg);
   }
+
   66% {
     transform: translateY(20px) rotate(-1deg);
   }
@@ -104,12 +103,10 @@ body {
 
 /* Utility Classes */
 .text-gradient {
-  background: linear-gradient(
-    135deg,
-    var(--primary-color),
-    var(--secondary-color),
-    var(--accent-color)
-  );
+  background: linear-gradient(135deg,
+      var(--primary-color),
+      var(--secondary-color),
+      var(--accent-color));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -273,9 +270,12 @@ body {
 }
 
 .hero-content {
-  opacity: 1; /* Remove initial opacity 0 that was causing issues */
-  transform: translateX(0); /* Remove initial transform */
-  animation: slideInLeft 1s ease forwards 0.5s; /* Reduce delay */
+  opacity: 1;
+  /* Remove initial opacity 0 that was causing issues */
+  transform: translateX(0);
+  /* Remove initial transform */
+  animation: slideInLeft 1s ease forwards 0.5s;
+  /* Reduce delay */
 }
 
 @keyframes slideInLeft {
@@ -283,6 +283,7 @@ body {
     opacity: 0;
     transform: translateX(-50px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -302,12 +303,10 @@ body {
 }
 
 .text-gradient {
-  background: linear-gradient(
-    135deg,
-    var(--primary-color),
-    var(--secondary-color),
-    var(--accent-color)
-  );
+  background: linear-gradient(135deg,
+      var(--primary-color),
+      var(--secondary-color),
+      var(--accent-color));
   background-size: 200% 200%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -316,10 +315,12 @@ body {
 }
 
 @keyframes gradientShift {
+
   0%,
   100% {
     background-position: 0% 50%;
   }
+
   50% {
     background-position: 100% 50%;
   }
@@ -338,14 +339,16 @@ body {
   display: flex;
   align-items: center;
   margin-bottom: 30px;
-  min-height: 60px; /* Ensure consistent height */
+  min-height: 60px;
+  /* Ensure consistent height */
 }
 
 .typing-text {
   font-size: 1.8rem;
   font-weight: 600;
   color: var(--primary-color);
-  min-width: 200px; /* Prevent layout shift */
+  min-width: 200px;
+  /* Prevent layout shift */
 }
 
 .cursor {
@@ -358,10 +361,12 @@ body {
 }
 
 @keyframes blink {
+
   0%,
   50% {
     opacity: 1;
   }
+
   51%,
   100% {
     opacity: 0;
@@ -410,12 +415,10 @@ body {
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.2),
-    transparent
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent);
   transition: left var(--transition-slow);
 }
 
@@ -424,11 +427,9 @@ body {
 }
 
 .btn-primary {
-  background: linear-gradient(
-    135deg,
-    var(--primary-color),
-    var(--accent-color)
-  );
+  background: linear-gradient(135deg,
+      var(--primary-color),
+      var(--accent-color));
   color: var(--bg-primary);
   border: 2px solid transparent;
 }
@@ -488,8 +489,10 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  opacity: 1; /* Remove initial opacity 0 */
-  transform: translateX(0); /* Remove initial transform */
+  opacity: 1;
+  /* Remove initial opacity 0 */
+  transform: translateX(0);
+  /* Remove initial transform */
   animation: slideInRight 1s ease forwards 0.7s;
 }
 
@@ -498,6 +501,7 @@ body {
     opacity: 0;
     transform: translateX(50px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -518,12 +522,10 @@ body {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: conic-gradient(
-    var(--primary-color) 0deg,
-    var(--secondary-color) 120deg,
-    var(--accent-color) 240deg,
-    var(--primary-color) 360deg
-  );
+  background: conic-gradient(var(--primary-color) 0deg,
+      var(--secondary-color) 120deg,
+      var(--accent-color) 240deg,
+      var(--primary-color) 360deg);
   animation: rotate 10s linear infinite;
   z-index: 1;
 }
@@ -532,6 +534,7 @@ body {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -556,7 +559,8 @@ body {
   object-fit: cover;
   filter: brightness(1.1) contrast(1.1);
   transition: all var(--transition-normal);
-  display: block; /* Ensure image displays properly */
+  display: block;
+  /* Ensure image displays properly */
 }
 
 .profile-image:hover {
@@ -618,10 +622,12 @@ body {
 }
 
 @keyframes floatElement {
+
   0%,
   100% {
     transform: translateY(0px) rotate(0deg);
   }
+
   50% {
     transform: translateY(-20px) rotate(5deg);
   }
@@ -651,10 +657,12 @@ body {
 }
 
 @keyframes bounce {
+
   0%,
   100% {
     transform: translateX(-50%) translateY(0);
   }
+
   50% {
     transform: translateX(-50%) translateY(-10px);
   }
@@ -732,7 +740,8 @@ body {
   }
 
   .floating-element {
-    display: none; /* Hide on very small screens */
+    display: none;
+    /* Hide on very small screens */
   }
 
   .hero-buttons {
@@ -756,12 +765,10 @@ body {
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(0, 245, 255, 0.05),
-    transparent
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(0, 245, 255, 0.05),
+      transparent);
   transition: left var(--transition-slow);
 }
 
@@ -896,11 +903,9 @@ body {
 }
 
 .email-icon {
-  background: linear-gradient(
-    135deg,
-    var(--primary-color),
-    var(--accent-color)
-  );
+  background: linear-gradient(135deg,
+      var(--primary-color),
+      var(--accent-color));
   color: white;
 }
 
@@ -970,12 +975,10 @@ body {
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(0, 245, 255, 0.05),
-    transparent
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(0, 245, 255, 0.05),
+      transparent);
   transition: left var(--transition-slow);
 }
 
@@ -1332,11 +1335,9 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(
-    180deg,
-    var(--primary-color),
-    var(--accent-color)
-  );
+  background: linear-gradient(180deg,
+      var(--primary-color),
+      var(--accent-color));
   border-radius: 4px;
 }
 
@@ -1360,6 +1361,7 @@ body {
 
 /* Print Styles */
 @media print {
+
   .bg-animation,
   .floating-element,
   .scroll-indicator {
@@ -1370,6 +1372,7 @@ body {
     page-break-inside: avoid;
   }
 }
+
 hidden {
   padding: 120px 0 50px;
 }
@@ -1434,10 +1437,12 @@ hidden {
 }
 
 @keyframes blink {
+
   0%,
   50% {
     opacity: 1;
   }
+
   51%,
   100% {
     opacity: 0;
@@ -1482,12 +1487,10 @@ hidden {
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.2),
-    transparent
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent);
   transition: left var(--transition-slow);
 }
 
@@ -1496,11 +1499,9 @@ hidden {
 }
 
 .btn-primary {
-  background: linear-gradient(
-    135deg,
-    var(--primary-color),
-    var(--accent-color)
-  );
+  background: linear-gradient(135deg,
+      var(--primary-color),
+      var(--accent-color));
   color: var(--bg-primary);
   border: 2px solid transparent;
 }
@@ -1597,12 +1598,10 @@ hidden {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: conic-gradient(
-    var(--primary-color),
-    var(--secondary-color),
-    var(--accent-color),
-    var(--primary-color)
-  );
+  background: conic-gradient(var(--primary-color),
+      var(--secondary-color),
+      var(--accent-color),
+      var(--primary-color));
   animation: rotate 10s linear infinite;
   z-index: 1;
 }
@@ -1611,6 +1610,7 @@ hidden {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -1717,10 +1717,12 @@ hidden {
 }
 
 @keyframes floatElement {
+
   0%,
   100% {
     transform: translateY(0px) rotate(0deg);
   }
+
   50% {
     transform: translateY(-20px) rotate(5deg);
   }
@@ -1769,10 +1771,12 @@ hidden {
 }
 
 @keyframes bounce {
+
   0%,
   100% {
     transform: translateX(-50%) translateY(0);
   }
+
   50% {
     transform: translateX(-50%) translateY(-10px);
   }
@@ -1801,11 +1805,9 @@ hidden {
   font-size: clamp(2.5rem, 4vw, 3.5rem);
   font-weight: 800;
   margin-bottom: 20px;
-  background: linear-gradient(
-    135deg,
-    var(--primary-color),
-    var(--secondary-color)
-  );
+  background: linear-gradient(135deg,
+      var(--primary-color),
+      var(--secondary-color));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -1947,12 +1949,10 @@ hidden {
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(0, 245, 255, 0.05),
-    transparent
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(0, 245, 255, 0.05),
+      transparent);
   transition: left var(--transition-slow);
 }
 
@@ -2070,12 +2070,15 @@ hidden {
 .project-card:nth-child(1) {
   animation-delay: 0.1s;
 }
+
 .project-card:nth-child(2) {
   animation-delay: 0.2s;
 }
+
 .project-card:nth-child(3) {
   animation-delay: 0.3s;
 }
+
 .project-card:nth-child(4) {
   animation-delay: 0.4s;
 }
@@ -2094,12 +2097,10 @@ hidden {
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(0, 245, 255, 0.05),
-    transparent
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(0, 245, 255, 0.05),
+      transparent);
   transition: left var(--transition-slow);
   z-index: 1;
 }
@@ -2173,11 +2174,9 @@ hidden {
 .project-icon {
   width: 80px;
   height: 80px;
-  background: linear-gradient(
-    135deg,
-    var(--primary-color),
-    var(--accent-color)
-  );
+  background: linear-gradient(135deg,
+      var(--primary-color),
+      var(--accent-color));
   border-radius: var(--radius-medium);
   display: flex;
   align-items: center;
@@ -2250,37 +2249,44 @@ hidden {
 .java-tag {
   background: var(--secondary-color);
 }
+
 .spring-tag {
   background: #6db33f;
 }
+
 .thymeleaf-tag {
   background: var(--accent-color);
 }
+
 .mysql-tag {
   background: #4479a1;
 }
+
 .bootstrap-tag {
   background: #7952b3;
 }
+
 .jdbc-tag {
   background: #336791;
 }
+
 .css-tag {
   background: #1572b6;
 }
+
 .js-tag {
   background: #f7df1e;
   color: #000;
 }
+
 .python-tag {
   background: #3776ab;
 }
+
 .ai-tag {
-  background: linear-gradient(
-    135deg,
-    var(--primary-color),
-    var(--accent-color)
-  );
+  background: linear-gradient(135deg,
+      var(--primary-color),
+      var(--accent-color));
 }
 
 .project-stats {
@@ -2337,12 +2343,10 @@ hidden {
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(0, 245, 255, 0.05),
-    transparent
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(0, 245, 255, 0.05),
+      transparent);
   transition: left var(--transition-slow);
 }
 
@@ -2477,11 +2481,9 @@ hidden {
 }
 
 .email-icon {
-  background: linear-gradient(
-    135deg,
-    var(--primary-color),
-    var(--accent-color)
-  );
+  background: linear-gradient(135deg,
+      var(--primary-color),
+      var(--accent-color));
   color: white;
 }
 
@@ -2551,12 +2553,10 @@ hidden {
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(0, 245, 255, 0.05),
-    transparent
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(0, 245, 255, 0.05),
+      transparent);
   transition: left var(--transition-slow);
 }
 
@@ -2913,11 +2913,9 @@ hidden {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(
-    180deg,
-    var(--primary-color),
-    var(--accent-color)
-  );
+  background: linear-gradient(180deg,
+      var(--primary-color),
+      var(--accent-color));
   border-radius: 4px;
 }
 
@@ -2941,6 +2939,7 @@ hidden {
 
 /* Print Styles */
 @media print {
+
   .bg-animation,
   .floating-element,
   .scroll-indicator {
