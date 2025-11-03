@@ -1,147 +1,118 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Samarth Deelip Kalegaonkar</title>
-    <link
-      rel="icon"
-      type="image/png"
-      href="/images/icon2.png"
-      class="circle-icon"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-    <link rel="stylesheet" href="/css/portfolio-style.css" />
-  </head>
-  <body>
-    <!-- Background Animation -->
-    <div class="bg-animation" id="bgAnimation"></div>
 
-    <!-- Navigation -->
-    <nav id="navbar">
-      <div class="nav-container">
-        <div class="logo">
-          <img src="/images/icon.png" alt="Logo" class="logo-icon" />
-          Portfolio.
-        </div>
-        <ul class="nav-links">
-          <li><a href="#home" class="nav-link active">Home</a></li>
-          <li><a href="#about" class="nav-link">About</a></li>
-          <li><a href="#skills" class="nav-link">Skills</a></li>
-          <li><a href="#projects" class="nav-link">Projects</a></li>
-          <li><a href="#achievements" class="nav-link">Achievements</a></li>
-          <li><a href="#contact" class="nav-link">Contact</a></li>
-        </ul>
-        <div class="mobile-menu-toggle">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samarth Deelip Kalegaonkar</title>
+  <link rel="icon" type="image/png" href="/images/icon2.png" class="circle-icon" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="/css/portfolio-style.css" />
+</head>
+
+<body>
+  <!-- Background Animation -->
+  <div class="bg-animation" id="bgAnimation"></div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <img src="/images/icon.png" alt="Logo" class="logo-icon" />
+        Portfolio.
       </div>
-    </nav>
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#achievements" class="nav-link">Achievements</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="mobile-menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-      <div class="hero-container">
-        <div class="hero-content">
-          <div class="hero-text">
-            <h1 class="hero-title">
-              <span class="text-gradient">Samarth Deelip Kalegaonkar</span>
-            </h1>
-            <p class="hero-subtitle">Computer Engineering Graduate</p>
-            <div class="typing-animation">
-              <span class="typing-text" id="typingText"
-                >Java Full Stack Developer</span
-              >
-              <span class="cursor"></span>
-            </div>
-            <p class="hero-description">
-              Passionate about solving real-world problems with creative code
-              and modern technology. Specializing in Java ecosystem and
-              full-stack development.
-            </p>
-            <div class="hero-buttons">
-              <a href="#contact" class="btn btn-primary">
-                <i class="fas fa-handshake"></i>
-                <span>Hire Me</span>
-              </a>
-              <a
-                href="/files/SamarthDeelipKalegaonkarResume.pdf"
-                class="btn btn-secondary"
-                download
-              >
-                <i class="fas fa-download"></i>
-                <span>Download CV</span>
-              </a>
-            </div>
-            <div class="social-links">
-              <a
-                href="https://github.com/SamK1828"
-                class="social-link"
-                target="_blank"
-                title="GitHub"
-              >
-                <i class="fab fa-github"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/samarth-kalegaonkar/"
-                class="social-link"
-                target="_blank"
-                title="LinkedIn"
-              >
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a
-                href="mailto:kalegaonkarsamarth@gmail.com"
-                class="social-link"
-                title="Email"
-              >
-                <i class="fas fa-envelope"></i>
-              </a>
-            </div>
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1 class="hero-title">
+            <span class="text-gradient">Samarth Deelip Kalegaonkar</span>
+          </h1>
+          <p class="hero-subtitle">Computer Engineering Graduate</p>
+          <div class="typing-animation">
+            <span class="typing-text" id="typingText">Java Full Stack Developer</span>
+            <span class="cursor"></span>
           </div>
-        </div>
-        <div class="hero-image">
-          <div class="image-container">
-            <div class="rotating-border"></div>
-            <div class="profile-wrapper">
-              <img
-                src="/images/profile-shadow.png"
-                alt="Samarth Kalegaonkar"
-                class="profile-image"
-              />
-            </div>
+          <p class="hero-description">
+            Passionate about solving real-world problems with creative code
+            and modern technology. Specializing in Java ecosystem and
+            full-stack development.
+          </p>
+          <div class="hero-buttons">
+            <a href="#contact" class="btn btn-primary">
+              <i class="fas fa-handshake"></i>
+              <span>Hire Me</span>
+            </a>
+            <a href="/files/SamarthDeelipKalegaonkarResume.pdf" class="btn btn-secondary" download>
+              <i class="fas fa-download"></i>
+              <span>Download CV</span>
+            </a>
           </div>
-          <!-- Floating Tech Icons -->
-          <div class="floating-element java-icon">
-            <i class="fab fa-java"></i>
-          </div>
-          <div class="floating-element spring-icon">
-            <i class="fas fa-leaf"></i>
-          </div>
-          <div class="floating-element database-icon">
-            <i class="fas fa-database"></i>
-          </div>
-          <div class="floating-element python-icon">
-            <i class="fab fa-python"></i>
-          </div>
-          <div class="floating-element react-icon">
-            <i class="fab fa-react"></i>
+          <div class="social-links">
+            <a href="https://github.com/SamK1828" class="social-link" target="_blank" title="GitHub">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/samarth-kalegaonkar/" class="social-link" target="_blank"
+              title="LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="mailto:kalegaonkarsamarth@gmail.com" class="social-link" title="Email">
+              <i class="fas fa-envelope"></i>
+            </a>
           </div>
         </div>
       </div>
-      <!-- Scroll Indicator -->
-      <div class="scroll-indicator">
-        <div class="scroll-arrow"></div>
-        <span>Scroll Down</span>
+      <div class="hero-image">
+        <div class="image-container">
+          <div class="rotating-border"></div>
+          <div class="profile-wrapper">
+            <img src="/images/profile-shadow.png" alt="Samarth Kalegaonkar" class="profile-image" />
+          </div>
+        </div>
+        <!-- Floating Tech Icons -->
+        <div class="floating-element java-icon">
+          <i class="fab fa-java"></i>
+        </div>
+        <div class="floating-element spring-icon">
+          <i class="fas fa-leaf"></i>
+        </div>
+        <div class="floating-element database-icon">
+          <i class="fas fa-database"></i>
+        </div>
+        <div class="floating-element python-icon">
+          <i class="fab fa-python"></i>
+        </div>
+        <div class="floating-element react-icon">
+          <i class="fab fa-react"></i>
+        </div>
       </div>
-    </section>
+    </div>
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-arrow"></div>
+      <span>Scroll Down</span>
+    </div>
+  </section>
 
-    <!-- About Section -->
-    <!-- <section class="section about-section" id="about">
+  <!-- About Section -->
+  <!-- <section class="section about-section" id="about">
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">About Me</h2>
@@ -306,86 +277,85 @@
         </div>
       </div>
     </section> -->
-    <!-- ================== ABOUT ME SECTION (SEPARATE) ================== -->
-    <section class="section about-section" id="about">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">About Me</h2>
-          <p class="section-subtitle">
-            Get to know more about my journey and background
-          </p>
-        </div>
-        <div class="about-content-single">
-          <div class="about-text-full">
-            <div class="about-card-full">
-              <div class="card-header">
-                <i class="fas fa-user-tie"></i>
-                <h3>Professional Profile</h3>
-              </div>
-              <div class="about-description">
-                <p>
-                  I'm a Computer Engineering graduate with a strong passion for
-                  building scalable, maintainable applications. My expertise
-                  lies in Java ecosystem, Spring Boot, and modern web
-                  technologies.
-                </p>
-                <p>
-                  I love solving complex problems and creating innovative
-                  solutions that make a real difference. Currently exploring
-                  AI/ML integration with Java applications to build smarter
-                  systems that can transform businesses and improve user
-                  experiences.
-                </p>
-                <p>
-                  My goal is to leverage technology to create meaningful
-                  solutions while continuously learning and growing in the
-                  ever-evolving world of software development.
-                </p>
-              </div>
+  <!-- ================== ABOUT ME SECTION (SEPARATE) ================== -->
+  <section class="section about-section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-subtitle">
+          Get to know more about my journey and background
+        </p>
+      </div>
+      <div class="about-content-single">
+        <div class="about-text-full">
+          <div class="about-card-full">
+            <div class="card-header">
+              <i class="fas fa-user-tie"></i>
+              <h3>Professional Profile</h3>
+            </div>
+            <div class="about-description">
+              <p>
+                I'm a Computer Engineering graduate with a strong passion for
+                building scalable, maintainable applications. My expertise
+                lies in Java ecosystem, Spring Boot, and modern web
+                technologies.
+              </p>
+              <p>
+                I love solving complex problems and creating innovative
+                solutions that make a real difference. Currently exploring
+                AI/ML integration with Java applications to build smarter
+                systems that can transform businesses and improve user
+                experiences.
+              </p>
+              <p>
+                My goal is to leverage technology to create meaningful
+                solutions while continuously learning and growing in the
+                ever-evolving world of software development.
+              </p>
+            </div>
 
-              <div class="personal-info">
-                <div class="info-grid">
-                  <div class="info-item">
-                    <i class="fas fa-calendar"></i>
-                    <div>
-                      <strong>Birthday</strong>
-                      <span>28th August 2003</span>
-                    </div>
+            <div class="personal-info">
+              <div class="info-grid">
+                <div class="info-item">
+                  <i class="fas fa-calendar"></i>
+                  <div>
+                    <strong>Birthday</strong>
+                    <span>28th August 2003</span>
                   </div>
-                  <div class="info-item">
-                    <i class="fas fa-graduation-cap"></i>
-                    <div>
-                      <strong>Degree</strong>
-                      <span>B.Tech in Computer Science & Engineering</span>
-                    </div>
+                </div>
+                <div class="info-item">
+                  <i class="fas fa-graduation-cap"></i>
+                  <div>
+                    <strong>Degree</strong>
+                    <span>B.Tech in Computer Science & Engineering</span>
                   </div>
-                  <div class="info-item">
-                    <i class="fas fa-phone"></i>
-                    <div>
-                      <strong>Phone</strong>
-                      <span>+91 8766431527</span>
-                    </div>
+                </div>
+                <div class="info-item">
+                  <i class="fas fa-phone"></i>
+                  <div>
+                    <strong>Phone</strong>
+                    <span>+91 8766431527</span>
                   </div>
-                  <div class="info-item">
-                    <i class="fas fa-envelope"></i>
-                    <div>
-                      <strong>Email</strong>
-                      <span>kalegaonkarsamarth@gmail.com</span>
-                    </div>
+                </div>
+                <div class="info-item">
+                  <i class="fas fa-envelope"></i>
+                  <div>
+                    <strong>Email</strong>
+                    <span>kalegaonkarsamarth@gmail.com</span>
                   </div>
-                  <div class="info-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <div>
-                      <strong>Location</strong>
-                      <span>Chh. Sambhajinagar, Maharashtra</span>
-                    </div>
+                </div>
+                <div class="info-item">
+                  <i class="fas fa-map-marker-alt"></i>
+                  <div>
+                    <strong>Location</strong>
+                    <span>Chh. Sambhajinagar, Maharashtra</span>
                   </div>
-                  <div class="info-item">
-                    <i class="fas fa-briefcase"></i>
-                    <div>
-                      <strong>Status</strong>
-                      <span>Available for Hire</span>
-                    </div>
+                </div>
+                <div class="info-item">
+                  <i class="fas fa-briefcase"></i>
+                  <div>
+                    <strong>Status</strong>
+                    <span>Available for Hire</span>
                   </div>
                 </div>
               </div>
@@ -393,101 +363,102 @@
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ================== SKILLS SECTION (SEPARATE) ================== -->
-    <section class="section skills-section" id="skills">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Technical Skills</h2>
-          <p class="section-subtitle">
-            Technologies and tools I work with to build amazing applications
+  <!-- ================== SKILLS SECTION (SEPARATE) ================== -->
+  <section class="section skills-section" id="skills">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Technical Skills</h2>
+        <p class="section-subtitle">
+          Technologies and tools I work with to build amazing applications
+        </p>
+      </div>
+      <div class="skills-grid-3col">
+        <!-- Skill 1 -->
+        <div class="skill-card">
+          <div class="skill-icon java-skill">
+            <i class="fab fa-java"></i>
+          </div>
+          <h4>Java & Spring Boot</h4>
+          <p>
+            Expert in Java programming, Spring Framework ecosystem, and
+            enterprise application development with focus on scalable backend
+            solutions
           </p>
+          <div class="skill-bar">
+            <div class="skill-progress" data-skill="90"></div>
+          </div>
+          <div class="skill-percentage">90%</div>
         </div>
-        <div class="skills-grid-3col">
-          <!-- Skill 1 -->
-          <div class="skill-card">
-            <div class="skill-icon java-skill">
-              <i class="fab fa-java"></i>
-            </div>
-            <h4>Java & Spring Boot</h4>
-            <p>
-              Expert in Java programming, Spring Framework ecosystem, and
-              enterprise application development with focus on scalable backend
-              solutions
-            </p>
-            <div class="skill-bar">
-              <div class="skill-progress" data-skill="90"></div>
-            </div>
-            <div class="skill-percentage">90%</div>
-          </div>
 
-          <!-- Skill 2 -->
-          <div class="skill-card">
-            <div class="skill-icon database-skill">
-              <i class="fas fa-database"></i>
-            </div>
-            <h4>Database Design</h4>
-            <p>
-              MySQL, JPA, Hibernate, and database optimization techniques for
-              high-performance applications and data modeling
-            </p>
-            <div class="skill-bar">
-              <div class="skill-progress" data-skill="85"></div>
-            </div>
-            <div class="skill-percentage">85%</div>
+        <!-- Skill 2 -->
+        <div class="skill-card">
+          <div class="skill-icon database-skill">
+            <i class="fas fa-database"></i>
           </div>
-
-          <!-- Skill 3 -->
-          <div class="skill-card">
-            <div class="skill-icon frontend-skill">
-              <i class="fab fa-js-square"></i>
-            </div>
-            <h4>Frontend Technologies</h4>
-            <p>
-              HTML5, CSS3, JavaScript, Bootstrap, and Thymeleaf for creating
-              responsive and interactive user interfaces
-            </p>
-            <div class="skill-bar">
-              <div class="skill-progress" data-skill="80"></div>
-            </div>
-            <div class="skill-percentage">80%</div>
+          <h4>Database Design</h4>
+          <p>
+            MySQL, JPA, Hibernate, and database optimization techniques for
+            high-performance applications and data modeling
+          </p>
+          <div class="skill-bar">
+            <div class="skill-progress" data-skill="85"></div>
           </div>
+          <div class="skill-percentage">85%</div>
+        </div>
 
-          <!-- Skill 4 -->
-          <div class="skill-card">
-            <div class="skill-icon python-skill">
-              <i class="fab fa-python"></i>
-            </div>
-            <h4>Python & AI</h4>
-            <p>
-              Python development with growing expertise in AI/ML integration,
-              data analysis, and automation scripting
-            </p>
-            <div class="skill-bar">
-              <div class="skill-progress" data-skill="75"></div>
-            </div>
-            <div class="skill-percentage">75%</div>
+        <!-- Skill 3 -->
+        <div class="skill-card">
+          <div class="skill-icon frontend-skill">
+            <i class="fab fa-js-square"></i>
           </div>
-
-          <!-- Skill 5 -->
-          <div class="skill-card">
-            <div class="skill-icon tools-skill">
-              <i class="fas fa-tools"></i>
-            </div>
-            <h4>Development Tools</h4>
-            <p>
-              Git, Maven, IntelliJ IDEA, VS Code, and modern development
-              workflows for efficient project management
-            </p>
-            <div class="skill-bar">
-              <div class="skill-progress" data-skill="85"></div>
-            </div>
-            <div class="skill-percentage">85%</div>
+          <h4>Frontend Technologies</h4>
+          <p>
+            HTML5, CSS3, JavaScript, Bootstrap, and Thymeleaf for creating
+            responsive and interactive user interfaces
+          </p>
+          <div class="skill-bar">
+            <div class="skill-progress" data-skill="80"></div>
           </div>
+          <div class="skill-percentage">80%</div>
+        </div>
 
-          <!-- Skill 6 -->
-          <!-- <div class="skill-card">
+        <!-- Skill 4 -->
+        <div class="skill-card">
+          <div class="skill-icon python-skill">
+            <i class="fab fa-python"></i>
+          </div>
+          <h4>Python & AI</h4>
+          <p>
+            Python development with growing expertise in AI/ML integration,
+            data analysis, and automation scripting
+          </p>
+          <div class="skill-bar">
+            <div class="skill-progress" data-skill="75"></div>
+          </div>
+          <div class="skill-percentage">75%</div>
+        </div>
+
+        <!-- Skill 5 -->
+        <div class="skill-card">
+          <div class="skill-icon tools-skill">
+            <i class="fas fa-tools"></i>
+          </div>
+          <h4>Development Tools</h4>
+          <p>
+            Git, Maven, IntelliJ IDEA, VS Code, and modern development
+            workflows for efficient project management
+          </p>
+          <div class="skill-bar">
+            <div class="skill-progress" data-skill="85"></div>
+          </div>
+          <div class="skill-percentage">85%</div>
+        </div>
+
+        <!-- Skill 6 -->
+        <!-- <div class="skill-card">
             <div class="skill-icon cloud-skill">
               <i class="fas fa-cloud"></i>
             </div>
@@ -502,23 +473,23 @@
             <div class="skill-percentage">70%</div>
           </div> -->
 
-          <!-- Example: Add more skills here and they will automatically arrange in 3-column layout -->
+        <!-- Example: Add more skills here and they will automatically arrange in 3-column layout -->
 
-          <div class="skill-card">
-            <div class="skill-icon react-skill">
-              <i class="fab fa-react"></i>
-            </div>
-            <h4>React.js</h4>
-            <p>
-              Modern frontend framework for building interactive user interfaces
-              and single-page applications
-            </p>
-            <div class="skill-bar">
-              <div class="skill-progress" data-skill="70"></div>
-            </div>
-            <div class="skill-percentage">60%</div>
+        <div class="skill-card">
+          <div class="skill-icon react-skill">
+            <i class="fab fa-react"></i>
           </div>
-          <!--
+          <h4>React.js</h4>
+          <p>
+            Modern frontend framework for building interactive user interfaces
+            and single-page applications
+          </p>
+          <div class="skill-bar">
+            <div class="skill-progress" data-skill="70"></div>
+          </div>
+          <div class="skill-percentage">60%</div>
+        </div>
+        <!--
             <div class="skill-card">
                 <div class="skill-icon docker-skill">
                     <i class="fab fa-docker"></i>
@@ -531,21 +502,21 @@
                 <div class="skill-percentage">65%</div>
             </div>
             -->
-        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Projects Section -->
-    <section class="section projects-section" id="projects">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Featured Projects</h2>
-          <p class="section-subtitle">
-            Showcasing my technical expertise and problem-solving skills
-          </p>
-        </div>
-        <div class="projects-grid">
-          <!-- <div class="project-card featured">
+  <!-- Projects Section -->
+  <section class="section projects-section" id="projects">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-subtitle">
+          Showcasing my technical expertise and problem-solving skills
+        </p>
+      </div>
+      <div class="projects-grid">
+        <!-- <div class="project-card featured">
             <div class="project-image">
               <div class="project-overlay">
                 <div class="project-links">
@@ -596,102 +567,84 @@
               </div>
             </div>
           </div> -->
-          <!-- ENHANCED PROJECT CARD - Replace one of your existing project cards with this -->
+        <!-- ENHANCED PROJECT CARD - Replace one of your existing project cards with this -->
 
-          <div class="project-card featured">
-            <div class="project-image">
-              <div class="project-overlay">
-                <div class="project-links">
-                  <!-- GitHub Link -->
-                  <a
-                    href="https://github.com/SamK1828/Smart-Contact-Manager"
-                    class="project-link github-link"
-                    target="_blank"
-                    title="View Source Code"
-                  >
-                    <i class="fab fa-github"></i>
-                  </a>
-                  <!-- Live Project Link -->
-                  <a
-                    href="#"
-                    class="project-link live-link"
-                    target="_blank"
-                    title="View Live Project"
-                  >
-                    <i class="fas fa-external-link-alt"></i>
-                  </a>
-                </div>
+        <div class="project-card featured">
+          <div class="project-image">
+            <div class="project-overlay">
+              <div class="project-links">
+                <!-- GitHub Link -->
+                <a href="https://github.com/SamK1828/Smart-Contact-Manager" class="project-link github-link"
+                  target="_blank" title="View Source Code">
+                  <i class="fab fa-github"></i>
+                </a>
+                <!-- Live Project Link -->
+                <a href="#" class="project-link live-link" target="_blank" title="View Live Project">
+                  <i class="fas fa-external-link-alt"></i>
+                </a>
               </div>
-              <div class="project-icon">
-                <i class="fas fa-address-book"></i>
+            </div>
+            <div class="project-icon">
+              <i class="fas fa-address-book"></i>
+            </div>
+            <!-- Project Status Badge -->
+            <div class="project-status-badge demo-badge">
+              <i class="fas fa-circle"></i>
+              <span>In Progress</span>
+            </div>
+          </div>
+
+          <div class="project-content">
+            <div class="project-header">
+              <div class="project-title-section">
+                <h3>Smart Contact Manager</h3>
+                <span class="project-status featured-project">Featured</span>
               </div>
-              <!-- Project Status Badge -->
-              <div class="project-status-badge demo-badge">
-                <i class="fas fa-circle"></i>
-                <span>In Progress</span>
+              <!-- Quick Action Links -->
+              <div class="project-quick-actions">
+                <a href="https://github.com/SamK1828/Smart-Contact-Manager" class="quick-action-btn github-btn"
+                  target="_blank" title="GitHub Repository">
+                  <i class="fab fa-github"></i>
+                </a>
+                <a href="#" class="quick-action-btn live-btn" target="_blank" title="Live Demo">
+                  <i class="fas fa-rocket"></i>
+                </a>
               </div>
             </div>
 
-            <div class="project-content">
-              <div class="project-header">
-                <div class="project-title-section">
-                  <h3>Smart Contact Manager</h3>
-                  <span class="project-status featured-project">Featured</span>
-                </div>
-                <!-- Quick Action Links -->
-                <div class="project-quick-actions">
-                  <a
-                    href="https://github.com/SamK1828/Smart-Contact-Manager"
-                    class="quick-action-btn github-btn"
-                    target="_blank"
-                    title="GitHub Repository"
-                  >
-                    <i class="fab fa-github"></i>
-                  </a>
-                  <a
-                    href="#"
-                    class="quick-action-btn live-btn"
-                    target="_blank"
-                    title="Live Demo"
-                  >
-                    <i class="fas fa-rocket"></i>
-                  </a>
-                </div>
+            <p>
+              A comprehensive full-stack Spring Boot application featuring
+              user authentication, contact management with CRUD operations,
+              secure data handling, and responsive Bootstrap UI. Implements
+              modern web security practices.
+            </p>
+
+            <!-- Project Features -->
+            <div class="project-features">
+              <div class="feature-item">
+                <i class="fas fa-shield-alt"></i>
+                <span>Secure Authentication</span>
               </div>
-
-              <p>
-                A comprehensive full-stack Spring Boot application featuring
-                user authentication, contact management with CRUD operations,
-                secure data handling, and responsive Bootstrap UI. Implements
-                modern web security practices.
-              </p>
-
-              <!-- Project Features -->
-              <div class="project-features">
-                <div class="feature-item">
-                  <i class="fas fa-shield-alt"></i>
-                  <span>Secure Authentication</span>
-                </div>
-                <div class="feature-item">
-                  <i class="fas fa-database"></i>
-                  <span>CRUD Operations</span>
-                </div>
-                <div class="feature-item">
-                  <i class="fas fa-mobile-alt"></i>
-                  <span>Responsive Design</span>
-                </div>
+              <div class="feature-item">
+                <i class="fas fa-database"></i>
+                <span>CRUD Operations</span>
               </div>
-
-              <div class="tech-stack">
-                <span class="tech-tag java-tag">Java</span>
-                <span class="tech-tag spring-tag">Spring Boot</span>
-                <span class="tech-tag thymeleaf-tag">Thymeleaf</span>
-                <span class="tech-tag mysql-tag">MySQL</span>
-                <span class="tech-tag bootstrap-tag">Bootstrap</span>
+              <div class="feature-item">
+                <i class="fas fa-mobile-alt"></i>
+                <span>Responsive Design</span>
               </div>
+            </div>
 
-              <!-- Project Links Section -->
-              <!-- <div class="project-actions">
+            <div class="tech-stack">
+              <span class="tech-tag java-tag">Java</span>
+              <span class="tech-tag spring-tag">Spring Boot</span>
+              <span class="tech-tag thymeleaf-tag">Thymeleaf</span>
+              <span class="tech-tag mysql-tag">MySQL</span>
+              <span class="tech-tag bootstrap-tag">Bootstrap</span>
+            </div>
+
+            <!-- Project Links Section -->
+            <!-- <div class="project-actions">
                 <a
                   href="https://github.com/SamK1828/Smart-Contact-Manager"
                   class="project-action-btn github-action"
@@ -710,109 +663,109 @@
                 </a>
               </div> -->
 
-              <!-- Project Stats (Optional) -->
-              <div class="project-stats">
-                <div class="stat">
-                  <i class="fas fa-star"></i>
-                  <span>Full Stack Java</span>
-                </div>
-                <div class="stat">
-                  <i class="fas fa-shield-alt"></i>
-                  <span>Secure</span>
-                </div>
-                <!-- <div class="stat deployment-status">
+            <!-- Project Stats (Optional) -->
+            <div class="project-stats">
+              <div class="stat">
+                <i class="fas fa-star"></i>
+                <span>Full Stack Java</span>
+              </div>
+              <div class="stat">
+                <i class="fas fa-shield-alt"></i>
+                <span>Secure</span>
+              </div>
+              <!-- <div class="stat deployment-status">
                   <i class="fas fa-cloud"></i>
                   <span>Deployed</span>
                 </div> -->
+            </div>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-image">
+            <div class="project-overlay">
+              <div class="project-links">
+                <a href="" class="project-link" target="_blank">
+                  <i class="fab fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <div class="project-icon">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-header">
+              <h3>Potato Leaf Disease Detection</h3>
+            </div>
+            <p>
+              Developed a machine learning model using Python and TensorFlow
+              to accurately detect and classify potato leaf diseases from
+              images, achieving high accuracy and aiding farmers in early
+              disease management.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-tag python-tag">Python</span>
+              <span class="tech-tag tensorflow-tag">TensorFlow</span>
+              <span class="tech-tag opencv-tag">OpenCV</span>
+              <span class="tech-tag react-tag">React JS</span>
+              <span class="tech-tag dl-tag">Deep Learning</span>
+            </div>
+            <div class="project-stats">
+              <div class="stat">
+                <i class="fas fa-database"></i>
+                <span>Database</span>
               </div>
             </div>
           </div>
-          <div class="project-card">
-            <div class="project-image">
-              <div class="project-overlay">
-                <div class="project-links">
-                  <a href="" class="project-link" target="_blank">
-                    <i class="fab fa-github"></i>
-                  </a>
-                </div>
-              </div>
-              <div class="project-icon">
-                <i class="fas fa-graduation-cap"></i>
+        </div>
+
+        <div class="project-card">
+          <div class="project-image">
+            <div class="project-overlay">
+              <div class="project-links">
+                <a href="#" class="project-link">
+                  <i class="fas fa-external-link-alt"></i>
+                </a>
               </div>
             </div>
-            <div class="project-content">
-              <div class="project-header">
-                <h3>Potato Leaf Disease Detection</h3>
-              </div>
-              <p>
-                Developed a machine learning model using Python and TensorFlow
-                to accurately detect and classify potato leaf diseases from
-                images, achieving high accuracy and aiding farmers in early
-                disease management.
-              </p>
-              <div class="tech-stack">
-                <span class="tech-tag python-tag">Python</span>
-                <span class="tech-tag tensorflow-tag">TensorFlow</span>
-                <span class="tech-tag opencv-tag">OpenCV</span>
-                <span class="tech-tag react-tag">React JS</span>
-                <span class="tech-tag dl-tag">Deep Learning</span>
-              </div>
-              <div class="project-stats">
-                <div class="stat">
-                  <i class="fas fa-database"></i>
-                  <span>Database</span>
-                </div>
-              </div>
+            <div class="project-icon">
+              <i class="fas fa-chart-line"></i>
             </div>
           </div>
-
-          <div class="project-card">
-            <div class="project-image">
-              <div class="project-overlay">
-                <div class="project-links">
-                  <a href="#" class="project-link">
-                    <i class="fas fa-external-link-alt"></i>
-                  </a>
-                </div>
-              </div>
-              <div class="project-icon">
-                <i class="fas fa-chart-line"></i>
-              </div>
+          <div class="project-content">
+            <div class="project-header">
+              <h3>Modern Portfolio Website</h3>
             </div>
-            <div class="project-content">
-              <div class="project-header">
-                <h3>Modern Portfolio Website</h3>
+            <p>
+              Contemporary, responsive portfolio website built with Spring
+              Boot backend, featuring modern design principles, smooth
+              animations, and professional showcasing capabilities.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-tag spring-tag">Spring Boot</span>
+              <span class="tech-tag thymeleaf-tag">Thymeleaf</span>
+              <span class="tech-tag css-tag">CSS3</span>
+              <span class="tech-tag js-tag">JavaScript</span>
+            </div>
+            <div class="project-stats">
+              <div class="stat">
+                <i class="fas fa-star"></i>
+                <span>Full Stack Java</span>
               </div>
-              <p>
-                Contemporary, responsive portfolio website built with Spring
-                Boot backend, featuring modern design principles, smooth
-                animations, and professional showcasing capabilities.
-              </p>
-              <div class="tech-stack">
-                <span class="tech-tag spring-tag">Spring Boot</span>
-                <span class="tech-tag thymeleaf-tag">Thymeleaf</span>
-                <span class="tech-tag css-tag">CSS3</span>
-                <span class="tech-tag js-tag">JavaScript</span>
+              <div class="stat">
+                <i class="fas fa-mobile-alt"></i>
+                <span>Responsive</span>
               </div>
-              <div class="project-stats">
-                <div class="stat">
-                  <i class="fas fa-star"></i>
-                  <span>Full Stack Java</span>
-                </div>
-                <div class="stat">
-                  <i class="fas fa-mobile-alt"></i>
-                  <span>Responsive</span>
-                </div>
-                <div class="stat deployment-status">
-                  <i class="fas fa-cloud"></i>
-                  <span>Deployed</span>
-                </div>
+              <div class="stat deployment-status">
+                <i class="fas fa-cloud"></i>
+                <span>Deployed</span>
+              </div>
 
-              </div>
             </div>
           </div>
+        </div>
 
-          <!-- <div class="project-card">
+        <!-- <div class="project-card">
             <div class="project-image">
               <div class="project-overlay">
                 <div class="project-links">
@@ -849,331 +802,308 @@
             </div>
           </div> -->
 
-          <div class="project-card">
-            <div class="project-image">
-              <div class="project-overlay">
-                <div class="project-links">
-                  <a href="#" class="project-link">
-                    <i class="fab fa-github"></i>
-                  </a>
-                </div>
-              </div>
-              <div class="project-icon">
-                <i class="fas fa-robot"></i>
-              </div>
-            </div>
-            <div class="project-content">
-              <div class="project-header">
-                <h3>Facial Recognition Attendance System</h3>
-                <!-- <span class="project-status in-progress">In Progress</span> -->
-              </div>
-              <p>
-                Developed a facial recognition-based attendance system using
-                Python and OpenCV, enabling automated attendance tracking with
-                high accuracy and efficiency.
-              </p>
-              <div class="tech-stack">
-                <!-- <span class="tech-tag java-tag">Java</span> -->
-                <span class="tech-tag python-tag">Python</span>
-                <span class="tech-tag opencv-tag">OpenCV</span>
-                <span class="tech-tag face-recognition-tag"
-                  >Face Recognition</span
-                >
-                <span class="tech-tag attendance-tag">Attendance</span>
-                <span class="tech-tag ai-tag">Machine Learning</span>
-              </div>
-              <div class="project-stats">
-                <div class="stat">
-                  <i class="fas fa-brain"></i>
-                  <span>AI Powered</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="project-image">
-              <div class="project-overlay">
-                <div class="project-links">
-                  <a
-                    href="https://github.com/SamK1828/Student-Management-System"
-                    class="project-link"
-                    target="_blank"
-                  >
-                    <i class="fab fa-github"></i>
-                  </a>
-                </div>
-              </div>
-              <div class="project-icon">
-                <i class="fas fa-graduation-cap"></i>
-              </div>
-            </div>
-            <div class="project-content">
-              <div class="project-header">
-                <h3>Student Management System</h3>
-              </div>
-              <p>
-                Console-based Java application utilizing JDBC for efficient
-                student record management with database connectivity, data
-                persistence, and comprehensive CRUD operations.
-              </p>
-              <div class="tech-stack">
-                <span class="tech-tag java-tag">Java</span>
-                <span class="tech-tag jdbc-tag">JDBC</span>
-                <span class="tech-tag mysql-tag">MySQL</span>
-              </div>
-              <div class="project-stats">
-                <div class="stat">
-                  <i class="fas fa-database"></i>
-                  <span>Database</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Achievements Section -->
-    <section class="section achievements-section" id="achievements">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Achievements & Certifications</h2>
-          <p class="section-subtitle">
-            Recognition of my commitment to continuous learning and excellence
-          </p>
-        </div>
-        <div class="achievements-grid">
-          <div class="achievement-card">
-            <div class="achievement-icon java-cert">
-              <i class="fab fa-java"></i>
-            </div>
-            <div class="achievement-content">
-              <h3>NPTEL - Programming in Java</h3>
-              <p>
-                Comprehensive Java programming certification demonstrating
-                strong foundational knowledge and advanced programming concepts
-              </p>
-              <div class="achievement-meta">
-                <span class="achievement-date">
-                  <i class="fas fa-calendar"></i>
-                  2024
-                </span>
-                <span class="achievement-issuer">
-                  <i class="fas fa-university"></i>
-                  NPTEL
-                </span>
-              </div>
-              <a href="#" class="btn btn-outline" target="_blank">
-                <i class="fas fa-external-link-alt"></i>
-                View Certificate
-              </a>
-            </div>
-          </div>
-
-          <div class="achievement-card">
-            <div class="achievement-icon programming-cert">
-              <i class="fas fa-code"></i>
-            </div>
-            <div class="achievement-content">
-              <h3>Problem Solving through Programming in C</h3>
-              <p>
-                Advanced problem-solving techniques and algorithmic thinking
-                certification focusing on computational problem-solving
-              </p>
-              <div class="achievement-meta">
-                <span class="achievement-date">
-                  <i class="fas fa-calendar"></i>
-                  2023
-                </span>
-                <span class="achievement-issuer">
-                  <i class="fas fa-university"></i>
-                  NPTEL
-                </span>
-              </div>
-              <a href="#" class="btn btn-outline" target="_blank">
-                <i class="fas fa-external-link-alt"></i>
-                View Certificate
-              </a>
-            </div>
-          </div>
-
-          <div class="achievement-card">
-            <div class="achievement-icon cloud-cert">
-              <i class="fas fa-cloud"></i>
-            </div>
-            <div class="achievement-content">
-              <h3>Cloud Computing</h3>
-              <p>
-                Comprehensive understanding of cloud technologies, distributed
-                systems architecture, and modern deployment strategies
-              </p>
-              <div class="achievement-meta">
-                <span class="achievement-date">
-                  <i class="fas fa-calendar"></i>
-                  2023
-                </span>
-                <span class="achievement-issuer">
-                  <i class="fas fa-university"></i>
-                  NPTEL
-                </span>
-              </div>
-              <a href="#" class="btn btn-outline" target="_blank">
-                <i class="fas fa-external-link-alt"></i>
-                View Certificate
-              </a>
-            </div>
-          </div>
-
-          <div class="achievement-card">
-            <div class="achievement-icon java-cert">
-              <i class="fab fa-java"></i>
-            </div>
-            <div class="achievement-content">
-              <h3>NPTEL - Programming in Java</h3>
-              <p>
-                Comprehensive Java programming certification demonstrating
-                strong foundational knowledge and advanced programming concepts
-              </p>
-              <div class="achievement-meta">
-                <span class="achievement-date">
-                  <i class="fas fa-calendar"></i>
-                  2024
-                </span>
-                <span class="achievement-issuer">
-                  <i class="fas fa-university"></i>
-                  NPTEL
-                </span>
-              </div>
-              <a href="#" class="btn btn-outline" target="_blank">
-                <i class="fas fa-external-link-alt"></i>
-                View Certificate
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="section contact-section" id="contact">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Let's Work Together</h2>
-          <p class="section-subtitle">
-            Ready to bring your ideas to life with cutting-edge technology
-          </p>
-        </div>
-        <div class="contact-content">
-          <div class="contact-info">
-            <div class="contact-card">
-              <div class="contact-icon email-icon">
-                <i class="fas fa-envelope"></i>
-              </div>
-              <h4>Email</h4>
-              <p>Drop me a line anytime</p>
-              <a href="mailto:kalegaonkarsamarth@gmail.com"
-                >kalegaonkarsamarth@gmail.com</a
-              >
-            </div>
-
-            <div class="contact-card">
-              <div class="contact-icon phone-icon">
-                <i class="fas fa-phone"></i>
-              </div>
-              <h4>Phone</h4>
-              <p>Call me for urgent queries</p>
-              <a href="tel:+917020582099">+91 7020582099</a>
-            </div>
-
-            <div class="contact-card">
-              <div class="contact-icon location-icon">
-                <i class="fas fa-map-marker-alt"></i>
-              </div>
-              <h4>Location</h4>
-              <p>Based in Maharashtra</p>
-              <span>Chh. Sambhajinagar, India</span>
-            </div>
-          </div>
-
-          <div class="contact-cta">
-            <div class="cta-content">
-              <h3>Ready to Start a Project?</h3>
-              <p>
-                I'm always excited to work on new challenges and innovative
-                projects. Let's discuss how we can bring your vision to life
-                using modern technologies and best practices.
-              </p>
-              <div class="cta-buttons">
-                <a
-                  href="mailto:kalegaonkarsamarth@gmail.com"
-                  class="btn btn-primary"
-                >
-                  <i class="fas fa-envelope"></i>
-                  <span>Send Email</span>
-                </a>
-                <a
-                  href="/files/SamarthDeelipKalegaonkarResume.pdf"
-                  class="btn btn-secondary"
-                  download
-                >
-                  <i class="fas fa-download"></i>
-                  <span>Download Resume</span>
+        <div class="project-card">
+          <div class="project-image">
+            <div class="project-overlay">
+              <div class="project-links">
+                <a href="#" class="project-link">
+                  <i class="fab fa-github"></i>
                 </a>
               </div>
             </div>
+            <div class="project-icon">
+              <i class="fas fa-robot"></i>
+            </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="footer-content">
-        <div class="footer-main">
-          <div class="footer-brand">
-            <div class="footer-logo">
-              <img src="/images/icon.png" alt="Logo" class="footer-logo-icon" />
-              <span>Samarth Kalegaonkar</span>
+          <div class="project-content">
+            <div class="project-header">
+              <h3>Facial Recognition Attendance System</h3>
+              <!-- <span class="project-status in-progress">In Progress</span> -->
             </div>
             <p>
-              Java Full Stack Developer passionate about creating innovative
-              solutions that make a difference.
+              Developed a facial recognition-based attendance system using
+              Python and OpenCV, enabling automated attendance tracking with
+              high accuracy and efficiency.
             </p>
-            <div class="footer-social">
-              <a
-                href="https://github.com/SamK1828"
-                target="_blank"
-                title="GitHub"
-              >
-                <i class="fab fa-github"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/samarth-kalegaonkar/"
-                target="_blank"
-                title="LinkedIn"
-              >
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a href="mailto:kalegaonkarsamarth@gmail.com" title="Email">
+            <div class="tech-stack">
+              <!-- <span class="tech-tag java-tag">Java</span> -->
+              <span class="tech-tag python-tag">Python</span>
+              <span class="tech-tag opencv-tag">OpenCV</span>
+              <span class="tech-tag face-recognition-tag">Face Recognition</span>
+              <span class="tech-tag attendance-tag">Attendance</span>
+              <span class="tech-tag ai-tag">Machine Learning</span>
+            </div>
+            <div class="project-stats">
+              <div class="stat">
+                <i class="fas fa-brain"></i>
+                <span>AI Powered</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-image">
+            <div class="project-overlay">
+              <div class="project-links">
+                <a href="https://github.com/SamK1828/Student-Management-System" class="project-link" target="_blank">
+                  <i class="fab fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <div class="project-icon">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-header">
+              <h3>Student Management System</h3>
+            </div>
+            <p>
+              Console-based Java application utilizing JDBC for efficient
+              student record management with database connectivity, data
+              persistence, and comprehensive CRUD operations.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-tag java-tag">Java</span>
+              <span class="tech-tag jdbc-tag">JDBC</span>
+              <span class="tech-tag mysql-tag">MySQL</span>
+            </div>
+            <div class="project-stats">
+              <div class="stat">
+                <i class="fas fa-database"></i>
+                <span>Database</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements Section -->
+  <section class="section achievements-section" id="achievements">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Achievements & Certifications</h2>
+        <p class="section-subtitle">
+          Recognition of my commitment to continuous learning and excellence
+        </p>
+      </div>
+      <div class="achievements-grid">
+        <div class="achievement-card">
+          <div class="achievement-icon java-cert">
+            <i class="fab fa-java"></i>
+          </div>
+          <div class="achievement-content">
+            <h3>NPTEL - Programming in Java</h3>
+            <p>
+              Comprehensive Java programming certification demonstrating
+              strong foundational knowledge and advanced programming concepts
+            </p>
+            <div class="achievement-meta">
+              <span class="achievement-date">
+                <i class="fas fa-calendar"></i>
+                2024
+              </span>
+              <span class="achievement-issuer">
+                <i class="fas fa-university"></i>
+                NPTEL
+              </span>
+            </div>
+            <a href="#" class="btn btn-outline" target="_blank">
+              <i class="fas fa-external-link-alt"></i>
+              View Certificate
+            </a>
+          </div>
+        </div>
+
+        <div class="achievement-card">
+          <div class="achievement-icon programming-cert">
+            <i class="fas fa-code"></i>
+          </div>
+          <div class="achievement-content">
+            <h3>Problem Solving through Programming in C</h3>
+            <p>
+              Advanced problem-solving techniques and algorithmic thinking
+              certification focusing on computational problem-solving
+            </p>
+            <div class="achievement-meta">
+              <span class="achievement-date">
+                <i class="fas fa-calendar"></i>
+                2023
+              </span>
+              <span class="achievement-issuer">
+                <i class="fas fa-university"></i>
+                NPTEL
+              </span>
+            </div>
+            <a href="#" class="btn btn-outline" target="_blank">
+              <i class="fas fa-external-link-alt"></i>
+              View Certificate
+            </a>
+          </div>
+        </div>
+
+        <div class="achievement-card">
+          <div class="achievement-icon cloud-cert">
+            <i class="fas fa-cloud"></i>
+          </div>
+          <div class="achievement-content">
+            <h3>Cloud Computing</h3>
+            <p>
+              Comprehensive understanding of cloud technologies, distributed
+              systems architecture, and modern deployment strategies
+            </p>
+            <div class="achievement-meta">
+              <span class="achievement-date">
+                <i class="fas fa-calendar"></i>
+                2023
+              </span>
+              <span class="achievement-issuer">
+                <i class="fas fa-university"></i>
+                NPTEL
+              </span>
+            </div>
+            <a href="#" class="btn btn-outline" target="_blank">
+              <i class="fas fa-external-link-alt"></i>
+              View Certificate
+            </a>
+          </div>
+        </div>
+
+        <div class="achievement-card">
+          <div class="achievement-icon java-cert">
+            <i class="fab fa-java"></i>
+          </div>
+          <div class="achievement-content">
+            <h3>NPTEL - Programming in Java</h3>
+            <p>
+              Comprehensive Java programming certification demonstrating
+              strong foundational knowledge and advanced programming concepts
+            </p>
+            <div class="achievement-meta">
+              <span class="achievement-date">
+                <i class="fas fa-calendar"></i>
+                2024
+              </span>
+              <span class="achievement-issuer">
+                <i class="fas fa-university"></i>
+                NPTEL
+              </span>
+            </div>
+            <a href="#" class="btn btn-outline" target="_blank">
+              <i class="fas fa-external-link-alt"></i>
+              View Certificate
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Let's Work Together</h2>
+        <p class="section-subtitle">
+          Ready to bring your ideas to life with cutting-edge technology
+        </p>
+      </div>
+      <div class="contact-content">
+        <div class="contact-info">
+          <div class="contact-card">
+            <div class="contact-icon email-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <h4>Email</h4>
+            <p>Drop me a line anytime</p>
+            <a href="mailto:kalegaonkarsamarth@gmail.com">kalegaonkarsamarth@gmail.com</a>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon phone-icon">
+              <i class="fas fa-phone"></i>
+            </div>
+            <h4>Phone</h4>
+            <p>Call me for urgent queries</p>
+            <a href="tel:+917020582099">+91 7020582099</a>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon location-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <h4>Location</h4>
+            <p>Based in Maharashtra</p>
+            <span>Chh. Sambhajinagar, India</span>
+          </div>
+        </div>
+
+        <div class="contact-cta">
+          <div class="cta-content">
+            <h3>Ready to Start a Project?</h3>
+            <p>
+              I'm always excited to work on new challenges and innovative
+              projects. Let's discuss how we can bring your vision to life
+              using modern technologies and best practices.
+            </p>
+            <div class="cta-buttons">
+              <a href="mailto:kalegaonkarsamarth@gmail.com" class="btn btn-primary">
                 <i class="fas fa-envelope"></i>
+                <span>Send Email</span>
+              </a>
+              <a href="/files/SamarthDeelipKalegaonkarResume.pdf" class="btn btn-secondary" download>
+                <i class="fas fa-download"></i>
+                <span>Download Resume</span>
               </a>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-          <div class="footer-links">
-            <div class="footer-column">
-              <h4>Navigation</h4>
-              <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#achievements">Achievements</a></li>
-              </ul>
-            </div>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="/images/icon.png" alt="Logo" class="footer-logo-icon" />
+            <span>Samarth Kalegaonkar</span>
+          </div>
+          <p>
+            Java Full Stack Developer passionate about creating innovative
+            solutions that make a difference.
+          </p>
+          <div class="footer-social">
+            <a href="https://github.com/SamK1828" target="_blank" title="GitHub">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/samarth-kalegaonkar/" target="_blank" title="LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="mailto:kalegaonkarsamarth@gmail.com" title="Email">
+              <i class="fas fa-envelope"></i>
+            </a>
+          </div>
+        </div>
 
-            <!-- <div class="footer-column">
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#skills">Skills</a></li>
+              <li><a href="#projects">Projects</a></li>
+              <li><a href="#achievements">Achievements</a></li>
+            </ul>
+          </div>
+
+          <!-- <div class="footer-column">
               <h4>Services</h4>
               <ul>
                 <li><a href="#">Full Stack Development</a></li>
@@ -1183,38 +1113,39 @@
               </ul>
             </div> -->
 
-            <div class="footer-column">
-              <h4>Contact</h4>
-              <ul>
-                <li>
-                  <i class="fas fa-envelope"></i>
-                  kalegaonkarsamarth@gmail.com
-                </li>
-                <li>
-                  <i class="fas fa-phone"></i>
-                  +91 7020582099
-                </li>
-                <li>
-                  <i class="fas fa-map-marker-alt"></i>
-                  Chh. Sambhajinagar, India
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="footer-bottom">
-          <div class="footer-copyright">
-            <p>&copy; 2025 Samarth Kalegaonkar. All rights reserved.</p>
-          </div>
-          <div class="footer-credits">
-            <p>Built with <i class="fas fa-heart"></i> using Spring Boot</p>
+          <div class="footer-column">
+            <h4>Contact</h4>
+            <ul>
+              <li>
+                <i class="fas fa-envelope"></i>
+                kalegaonkarsamarth@gmail.com
+              </li>
+              <li>
+                <i class="fas fa-phone"></i>
+                +91 7020582099
+              </li>
+              <li>
+                <i class="fas fa-map-marker-alt"></i>
+                Chh. Sambhajinagar, India
+              </li>
+            </ul>
           </div>
         </div>
       </div>
-    </footer>
 
-    <!-- JavaScript -->
-    <script src="/js/modern-portfolio.js"></script>
-  </body>
+      <div class="footer-bottom">
+        <div class="footer-copyright">
+          <p>&copy; 2025 Samarth Kalegaonkar. All rights reserved.</p>
+        </div>
+        <div class="footer-credits">
+          <p>Built with <i class="fas fa-heart"></i> using Spring Boot</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="/js/modern-portfolio.js"></script>
+</body>
+
 </html>
