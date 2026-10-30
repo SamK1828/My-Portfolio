@@ -1,55 +1,48 @@
 // Modern Portfolio JavaScript
 
 document.addEventListener("DOMContentLoaded", function () {
-  // Initialize all functionality
   initNavigation();
   initTypingAnimation();
-  initScrollAnimations();
   initSkillBars();
   initParticleBackground();
   initSmoothScrolling();
   initMobileMenu();
+  initScrollToTop();
+  initCurrentYear();
 });
 
-// Navigation functionality
 function initNavigation() {
   const navbar = document.getElementById("navbar");
   const navLinks = document.querySelectorAll(".nav-link");
+  const sections = document.querySelectorAll("section[id]");
 
-  // Navbar scroll effect
-  window.addEventListener("scroll", () => {
+  function updateNavigation() {
     if (window.scrollY > 50) {
       navbar.classList.add("scrolled");
     } else {
       navbar.classList.remove("scrolled");
     }
-  });
 
-  // Active nav link highlighting
-  const sections = document.querySelectorAll("section[id]");
-
-  window.addEventListener("scroll", () => {
     let current = "";
     sections.forEach((section) => {
-      const sectionTop = section.offsetTop;
-      const sectionHeight = section.clientHeight;
-      if (scrollY >= sectionTop - 200) {
+      if (window.scrollY >= section.offsetTop - 200) {
         current = section.getAttribute("id");
       }
     });
 
     navLinks.forEach((link) => {
-      link.classList.remove("active");
-      if (link.getAttribute("href").includes(current)) {
-        link.classList.add("active");
-      }
+      link.classList.toggle("active", current !== "" && link.getAttribute("href") === `#${current}`);
     });
-  });
+  }
+
+  window.addEventListener("scroll", updateNavigation, { passive: true });
+  updateNavigation();
 }
 
-// Typing animation
 function initTypingAnimation() {
   const typingText = document.getElementById("typingText");
+  if (!typingText || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
   const roles = [
     "Java Full Stack Developer",
     "Software Engineer",
@@ -89,79 +82,49 @@ function initTypingAnimation() {
     setTimeout(type, typingSpeed);
   }
 
-  if (typingText) {
-    setTimeout(type, 1000);
-  }
+  setTimeout(type, 1000);
 }
 
-// Scroll animations
-function initScrollAnimations() {
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: "0px 0px -50px 0px",
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-      }
-    });
-  }, observerOptions);
-
-  // Observe elements for animation
-  const animatedElements = document.querySelectorAll(
-    ".section-header, .about-text, .skills-section, .contact-info, .contact-cta, .achievement-card, .fade-in"
-  );
-
-  animatedElements.forEach((el) => {
-    observer.observe(el);
-  });
-}
-
-// Skill bars animation
 function initSkillBars() {
   const skillCards = document.querySelectorAll(".skill-card");
 
-  const skillObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const skillProgress = entry.target.querySelector(".skill-progress");
-          const skillLevel = skillProgress.getAttribute("data-skill");
+  function setSkillWidth(card) {
+    const skillProgress = card.querySelector(".skill-progress");
+    const skillLevel = Number(skillProgress?.dataset.skill);
+    if (!skillProgress || !Number.isFinite(skillLevel) || skillLevel < 0 || skillLevel > 100) return;
 
-          if (skillLevel) {
-            skillProgress.style.setProperty("--skill-width", skillLevel + "%");
-            setTimeout(() => {
-              skillProgress.style.width = skillLevel + "%";
-            }, 100);
-          }
-        }
-      });
-    },
-    { threshold: 0.5 }
-  );
+    skillProgress.style.setProperty("--skill-width", `${skillLevel}%`);
+    skillProgress.style.width = `${skillLevel}%`;
+  }
 
-  skillCards.forEach((card) => {
-    skillObserver.observe(card);
-  });
+  if (!("IntersectionObserver" in window)) {
+    skillCards.forEach(setSkillWidth);
+    return;
+  }
+
+  const skillObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        setSkillWidth(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  skillCards.forEach((card) => skillObserver.observe(card));
 }
 
-// Particle background
 function initParticleBackground() {
   const bgAnimation = document.getElementById("bgAnimation");
-  if (!bgAnimation) return;
+  if (!bgAnimation || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   function createParticle() {
     const particle = document.createElement("div");
     particle.className = "particle";
-
-    // Random position and properties
     particle.style.left = Math.random() * 100 + "%";
     particle.style.animationDuration = Math.random() * 20 + 10 + "s";
     particle.style.animationDelay = Math.random() * 20 + "s";
 
-    // Random color
     const colors = [
       "var(--primary-color)",
       "var(--secondary-color)",
@@ -170,14 +133,12 @@ function initParticleBackground() {
     particle.style.backgroundColor =
       colors[Math.floor(Math.random() * colors.length)];
 
-    // Random size
     const size = Math.random() * 3 + 1;
     particle.style.width = size + "px";
     particle.style.height = size + "px";
 
     bgAnimation.appendChild(particle);
 
-    // Remove particle after animation
     setTimeout(() => {
       if (particle.parentNode) {
         particle.parentNode.removeChild(particle);
@@ -185,238 +146,96 @@ function initParticleBackground() {
     }, 25000);
   }
 
-  // Create particles periodically
   setInterval(createParticle, 2000);
 
-  // Create initial particles
   for (let i = 0; i < 10; i++) {
     setTimeout(createParticle, i * 200);
   }
 }
 
-// Smooth scrolling
 function initSmoothScrolling() {
   const links = document.querySelectorAll('a[href^="#"]');
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   links.forEach((link) => {
     link.addEventListener("click", function (e) {
-      e.preventDefault();
-
-      const targetId = this.getAttribute("href").substring(1);
+      const targetId = this.getAttribute("href").slice(1);
       const targetSection = document.getElementById(targetId);
 
-      if (targetSection) {
-        const offsetTop = targetSection.offsetTop - 80;
+      if (!targetSection) return;
 
-        window.scrollTo({
-          top: offsetTop,
-          behavior: "smooth",
-        });
-      }
+      e.preventDefault();
+      const offsetTop = targetSection.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top: Math.max(0, offsetTop), behavior: reducedMotion ? "auto" : "smooth" });
     });
   });
 }
 
-// Mobile menu
 function initMobileMenu() {
   const mobileToggle = document.querySelector(".mobile-menu-toggle");
   const navLinks = document.querySelector(".nav-links");
 
   if (mobileToggle && navLinks) {
     mobileToggle.addEventListener("click", () => {
-      navLinks.classList.toggle("active");
-      mobileToggle.classList.toggle("active");
+      const isExpanded = mobileToggle.getAttribute("aria-expanded") === "true";
+      mobileToggle.setAttribute("aria-expanded", String(!isExpanded));
+      mobileToggle.setAttribute("aria-label", isExpanded ? "Open navigation menu" : "Close navigation menu");
+      navLinks.classList.toggle("active", !isExpanded);
+      mobileToggle.classList.toggle("active", !isExpanded);
     });
 
-    // Close mobile menu when clicking on a link
-    document.querySelectorAll(".nav-link").forEach((link) => {
+    function closeMenu() {
+      mobileToggle.setAttribute("aria-expanded", "false");
+      mobileToggle.setAttribute("aria-label", "Open navigation menu");
+      navLinks.classList.remove("active");
+      mobileToggle.classList.remove("active");
+    }
+
+    navLinks.querySelectorAll(".nav-link").forEach((link) => {
       link.addEventListener("click", () => {
-        navLinks.classList.remove("active");
-        mobileToggle.classList.remove("active");
+        closeMenu();
       });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && mobileToggle.getAttribute("aria-expanded") === "true") {
+        closeMenu();
+        mobileToggle.focus();
+      }
     });
   }
 }
 
-// Add loading animation
-window.addEventListener("load", () => {
-  document.body.classList.add("loaded");
-});
-
-// Add scroll to top functionality
-function addScrollToTop() {
-  const scrollBtn = document.createElement("div");
+function initScrollToTop() {
+  const scrollBtn = document.createElement("button");
+  scrollBtn.type = "button";
   scrollBtn.className = "scroll-to-top";
+  scrollBtn.setAttribute("aria-label", "Scroll to top");
+  scrollBtn.setAttribute("aria-hidden", "true");
+  scrollBtn.tabIndex = -1;
   scrollBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
-  scrollBtn.style.cssText = `
-        position: fixed;
-        bottom: 30px;
-        right: 30px;
-        width: 50px;
-        height: 50px;
-        background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--bg-primary);
-        cursor: pointer;
-        opacity: 0;
-        visibility: hidden;
-        transition: all 0.3s ease;
-        z-index: 1000;
-        font-size: 1.2rem;
-    `;
-
+  scrollBtn.firstElementChild.setAttribute("aria-hidden", "true");
   document.body.appendChild(scrollBtn);
 
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 500) {
-      scrollBtn.style.opacity = "1";
-      scrollBtn.style.visibility = "visible";
-    } else {
-      scrollBtn.style.opacity = "0";
-      scrollBtn.style.visibility = "hidden";
-    }
-  });
+  function updateVisibility() {
+    const isVisible = window.scrollY > 500;
+    scrollBtn.classList.toggle("visible", isVisible);
+    scrollBtn.setAttribute("aria-hidden", String(!isVisible));
+    scrollBtn.tabIndex = isVisible ? 0 : -1;
+  }
+
+  window.addEventListener("scroll", updateVisibility, { passive: true });
+  updateVisibility();
 
   scrollBtn.addEventListener("click", () => {
     window.scrollTo({
       top: 0,
-      behavior: "smooth",
-    });
-  });
-
-  scrollBtn.addEventListener("mouseenter", () => {
-    scrollBtn.style.transform = "translateY(-5px)";
-    scrollBtn.style.boxShadow = "0 10px 25px rgba(0, 245, 255, 0.4)";
-  });
-
-  scrollBtn.addEventListener("mouseleave", () => {
-    scrollBtn.style.transform = "translateY(0)";
-    scrollBtn.style.boxShadow = "none";
-  });
-}
-
-// Initialize scroll to top
-addScrollToTop();
-
-// Add project card interactions
-function initProjectInteractions() {
-  const projectCards = document.querySelectorAll(".project-card");
-
-  projectCards.forEach((card) => {
-    card.addEventListener("mouseenter", () => {
-      card.style.transform = "translateY(-15px) scale(1.02)";
-    });
-
-    card.addEventListener("mouseleave", () => {
-      card.style.transform = "translateY(-10px) scale(1)";
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
   });
 }
 
-// Add contact form functionality (if you add a form later)
-function initContactForm() {
-  const form = document.querySelector(".contact-form");
-  if (!form) return;
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-
-    // Add your form submission logic here
-    const formData = new FormData(form);
-
-    // Show success message
-    showNotification("Message sent successfully!", "success");
-  });
+function initCurrentYear() {
+  const currentYear = document.getElementById("currentYear");
+  if (currentYear) currentYear.textContent = String(new Date().getFullYear());
 }
-
-// Notification system
-function showNotification(message, type = "info") {
-  const notification = document.createElement("div");
-  notification.className = `notification ${type}`;
-  notification.style.cssText = `
-        position: fixed;
-        top: 100px;
-        right: 30px;
-        background: ${
-          type === "success" ? "var(--primary-color)" : "var(--secondary-color)"
-        };
-        color: var(--bg-primary);
-        padding: 15px 25px;
-        border-radius: var(--radius-medium);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        z-index: 10000;
-        opacity: 0;
-        transform: translateX(100%);
-        transition: all 0.3s ease;
-        font-weight: 600;
-    `;
-  notification.textContent = message;
-
-  document.body.appendChild(notification);
-
-  setTimeout(() => {
-    notification.style.opacity = "1";
-    notification.style.transform = "translateX(0)";
-  }, 100);
-
-  setTimeout(() => {
-    notification.style.opacity = "0";
-    notification.style.transform = "translateX(100%)";
-    setTimeout(() => {
-      if (notification.parentNode) {
-        notification.parentNode.removeChild(notification);
-      }
-    }, 300);
-  }, 4000);
-}
-
-// Initialize additional interactions
-setTimeout(() => {
-  initProjectInteractions();
-  initContactForm();
-}, 1000);
-
-// Add CSS for mobile menu toggle active state
-const style = document.createElement("style");
-style.textContent = `
-    .mobile-menu-toggle.active span:nth-child(1) {
-        transform: rotate(45deg) translate(5px, 5px);
-    }
-    .mobile-menu-toggle.active span:nth-child(2) {
-        opacity: 0;
-    }
-    .mobile-menu-toggle.active span:nth-child(3) {
-        transform: rotate(-45deg) translate(7px, -6px);
-    }
-    
-    .nav-links.active {
-        display: flex;
-        position: fixed;
-        top: 80px;
-        left: 0;
-        right: 0;
-        background: rgba(10, 10, 15, 0.98);
-        backdrop-filter: blur(20px);
-        flex-direction: column;
-        padding: 30px 20px;
-        gap: 20px;
-        border-top: 1px solid var(--glass-border);
-    }
-    
-    @media (min-width: 769px) {
-        .nav-links.active {
-            display: flex !important;
-            position: static !important;
-            background: transparent !important;
-            backdrop-filter: none !important;
-            flex-direction: row !important;
-            padding: 0 !important;
-            gap: 35px !important;
-            border: none !important;
-        }
-    }
-`;
-document.head.appendChild(style);

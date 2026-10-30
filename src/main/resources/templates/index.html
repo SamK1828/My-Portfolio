@@ -11,11 +11,11 @@
   <meta name="author" content="Samarth Kalegaonkar">
 
   <title>Samarth Deelip Kalegaonkar</title>
-  <link rel="icon" type="image/png" href="/images/icon2.png" class="circle-icon" />
+  <link rel="icon" type="image/png" href="/images/icon2.png" th:href="@{/images/icon2.png}" />
   <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /> -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    integrity="sha512-pF1+...yourHash" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="/css/portfolio-style.css" />
+    referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="/css/portfolio-style.css" th:href="@{/css/portfolio-style.css}" />
 </head>
 
 <body>
@@ -23,13 +23,13 @@
   <div class="bg-animation" id="bgAnimation"></div>
 
   <!-- Navigation -->
-  <nav id="navbar">
+  <nav id="navbar" aria-label="Primary navigation">
     <div class="nav-container">
       <div class="logo">
-        <img src="/images/icon.png" alt="Logo" class="logo-icon" />
+        <img src="/images/icon.png" th:src="@{/images/icon.png}" alt="Logo" class="logo-icon" />
         Portfolio.
       </div>
-      <ul class="nav-links">
+      <ul class="nav-links" id="navLinks">
         <li><a href="#home" class="nav-link active">Home</a></li>
         <li><a href="#about" class="nav-link">About</a></li>
         <li><a href="#skills" class="nav-link">Skills</a></li>
@@ -37,11 +37,12 @@
         <li><a href="#achievements" class="nav-link">Achievements</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
       </ul>
-      <div class="mobile-menu-toggle">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
+      <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu"
+        aria-controls="navLinks" aria-expanded="false">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
     </div>
   </nav>
 
@@ -53,7 +54,7 @@
           <h1 class="hero-title">
             <span class="text-gradient">Samarth Deelip Kalegaonkar</span>
           </h1>
-          <p class="hero-subtitle">Computer Engineering Graduate</p>
+          <p class="hero-subtitle">Computer Science & Engineering Graduate</p>
           <div class="typing-animation">
             <span class="typing-text" id="typingText">Java Full Stack Developer</span>
             <span class="cursor"></span>
@@ -68,20 +69,22 @@
               <i class="fas fa-handshake"></i>
               <span>Hire Me</span>
             </a>
-            <a href="/files/SamarthDeelipKalegaonkarResume.pdf" class="btn btn-secondary" download>
+            <a href="/files/SamarthDeelipKalegaonkarResume.pdf"
+              th:href="@{/files/SamarthDeelipKalegaonkarResume.pdf}" class="btn btn-secondary" download>
               <i class="fas fa-download"></i>
               <span>Download CV</span>
             </a>
           </div>
           <div class="social-links">
-            <a href="https://github.com/SamK1828" class="social-link" target="_blank" title="GitHub">
+            <a href="https://github.com/SamK1828" class="social-link" target="_blank" rel="noopener noreferrer"
+              aria-label="GitHub">
               <i class="fab fa-github"></i>
             </a>
             <a href="https://www.linkedin.com/in/samarth-deelip-kalegaonkar/" class="social-link" target="_blank"
-              title="LinkedIn">
+              rel="noopener noreferrer" aria-label="LinkedIn">
               <i class="fab fa-linkedin-in"></i>
             </a>
-            <a href="mailto:kalegaonkarsamarth@gmail.com" class="social-link" title="Email">
+            <a href="mailto:kalegaonkarsamarth@gmail.com" class="social-link" aria-label="Email">
               <i class="fas fa-envelope"></i>
             </a>
           </div>
@@ -91,7 +94,8 @@
         <div class="image-container">
           <div class="rotating-border"></div>
           <div class="profile-wrapper">
-            <img src="/images/profile-shadow.png" alt="Samarth Deelip Kalegaonkar" class="profile-image" />
+            <img src="/images/profile-shadow.png" th:src="@{/images/profile-shadow.png}"
+              alt="Samarth Deelip Kalegaonkar" class="profile-image" />
           </div>
         </div>
         <!-- Floating Tech Icons -->
@@ -159,7 +163,7 @@
                     <i class="fas fa-graduation-cap"></i>
                     <div>
                       <strong>Degree</strong>
-                      <span>BE Computer</span>
+                      <span>B.Tech in Computer Science & Engineering</span>
                     </div>
                   </div>
                   <div class="info-item">
@@ -495,7 +499,7 @@
           <div class="skill-bar">
             <div class="skill-progress" data-skill="70"></div>
           </div>
-          <div class="skill-percentage">60%</div>
+          <div class="skill-percentage">70%</div>
         </div>
         <!--
             <div class="skill-card">
@@ -532,11 +536,9 @@
                     href="https://github.com/SamK1828/Smart-Contact-Manager"
                     class="project-link"
                     target="_blank"
+                    rel="noopener noreferrer"
                   >
                     <i class="fab fa-github"></i>
-                  </a>
-                  <a href="#" class="project-link">
-                    <i class="fas fa-external-link-alt"></i>
                   </a>
                 </div>
               </div>
@@ -583,12 +585,8 @@
               <div class="project-links">
                 <!-- GitHub Link -->
                 <a href="https://github.com/SamK1828/Smart-Contact-Manager" class="project-link github-link"
-                  target="_blank" title="View Source Code">
+                  target="_blank" rel="noopener noreferrer" title="View Source Code">
                   <i class="fab fa-github"></i>
-                </a>
-                <!-- Live Project Link -->
-                <a href="#" class="project-link live-link" target="_blank" title="View Live Project">
-                  <i class="fas fa-external-link-alt"></i>
                 </a>
               </div>
             </div>
@@ -611,11 +609,8 @@
               <!-- Quick Action Links -->
               <div class="project-quick-actions">
                 <a href="https://github.com/SamK1828/Smart-Contact-Manager" class="quick-action-btn github-btn"
-                  target="_blank" title="GitHub Repository">
+                  target="_blank" rel="noopener noreferrer" title="GitHub Repository">
                   <i class="fab fa-github"></i>
-                </a>
-                <a href="#" class="quick-action-btn live-btn" target="_blank" title="Live Demo">
-                  <i class="fas fa-rocket"></i>
                 </a>
               </div>
             </div>
@@ -657,6 +652,7 @@
                   href="https://github.com/SamK1828/Smart-Contact-Manager"
                   class="project-action-btn github-action"
                   target="_blank"
+                  rel="noopener noreferrer"
                 >
                   <i class="fab fa-github"></i>
                   <span>View Code</span>
@@ -690,13 +686,6 @@
         </div>
         <div class="project-card">
           <div class="project-image">
-            <div class="project-overlay">
-              <div class="project-links">
-                <a href="" class="project-link" target="_blank">
-                  <i class="fab fa-github"></i>
-                </a>
-              </div>
-            </div>
             <div class="project-icon">
               <i class="fas fa-graduation-cap"></i>
             </div>
@@ -720,8 +709,8 @@
             </div>
             <div class="project-stats">
               <div class="stat">
-                <i class="fas fa-database"></i>
-                <span>Database</span>
+                <i class="fas fa-eye"></i>
+                <span>Computer Vision</span>
               </div>
             </div>
           </div>
@@ -729,13 +718,6 @@
 
         <div class="project-card">
           <div class="project-image">
-            <div class="project-overlay">
-              <div class="project-links">
-                <a href="#" class="project-link">
-                  <i class="fas fa-external-link-alt"></i>
-                </a>
-              </div>
-            </div>
             <div class="project-icon">
               <i class="fas fa-chart-line"></i>
             </div>
@@ -777,9 +759,6 @@
             <div class="project-image">
               <div class="project-overlay">
                 <div class="project-links">
-                  <a href="#" class="project-link">
-                    <i class="fab fa-github"></i>
-                  </a>
                 </div>
               </div>
               <div class="project-icon">
@@ -812,13 +791,6 @@
 
         <div class="project-card">
           <div class="project-image">
-            <div class="project-overlay">
-              <div class="project-links">
-                <a href="#" class="project-link">
-                  <i class="fab fa-github"></i>
-                </a>
-              </div>
-            </div>
             <div class="project-icon">
               <i class="fas fa-robot"></i>
             </div>
@@ -854,7 +826,8 @@
           <div class="project-image">
             <div class="project-overlay">
               <div class="project-links">
-                <a href="https://github.com/SamK1828/Student-Management-System" class="project-link" target="_blank">
+                <a href="https://github.com/SamK1828/Student-Management-System" class="project-link" target="_blank"
+                  rel="noopener noreferrer">
                   <i class="fab fa-github"></i>
                 </a>
               </div>
@@ -919,10 +892,7 @@
                 NPTEL
               </span>
             </div>
-            <a href="#" class="btn btn-outline" target="_blank">
-              <i class="fas fa-external-link-alt"></i>
-              View Certificate
-            </a>
+            <p class="certificate-unavailable">Certificate link unavailable</p>
           </div>
         </div>
 
@@ -946,10 +916,7 @@
                 NPTEL
               </span>
             </div>
-            <a href="#" class="btn btn-outline" target="_blank">
-              <i class="fas fa-external-link-alt"></i>
-              View Certificate
-            </a>
+            <p class="certificate-unavailable">Certificate link unavailable</p>
           </div>
         </div>
 
@@ -973,10 +940,7 @@
                 NPTEL
               </span>
             </div>
-            <a href="#" class="btn btn-outline" target="_blank">
-              <i class="fas fa-external-link-alt"></i>
-              View Certificate
-            </a>
+            <p class="certificate-unavailable">Certificate link unavailable</p>
           </div>
         </div>
 
@@ -1000,10 +964,7 @@
                 NPTEL
               </span>
             </div>
-            <a href="#" class="btn btn-outline" target="_blank">
-              <i class="fas fa-external-link-alt"></i>
-              View Certificate
-            </a>
+            <p class="certificate-unavailable">Certificate link unavailable</p>
           </div>
         </div>
       </div>
@@ -1036,7 +997,7 @@
             </div>
             <h4>Phone</h4>
             <p>Call me for urgent queries</p>
-            <a href="tel:+917020582099">+91 7020582099</a>
+            <a href="tel:+918766431527">+91 8766431527</a>
           </div>
 
           <div class="contact-card">
@@ -1062,7 +1023,8 @@
                 <i class="fas fa-envelope"></i>
                 <span>Send Email</span>
               </a>
-              <a href="/files/SamarthDeelipKalegaonkarResume.pdf" class="btn btn-secondary" download>
+              <a href="/files/SamarthDeelipKalegaonkarResume.pdf"
+                th:href="@{/files/SamarthDeelipKalegaonkarResume.pdf}" class="btn btn-secondary" download>
                 <i class="fas fa-download"></i>
                 <span>Download Resume</span>
               </a>
@@ -1079,7 +1041,7 @@
       <div class="footer-main">
         <div class="footer-brand">
           <div class="footer-logo">
-            <img src="/images/icon.png" alt="Logo" class="footer-logo-icon" />
+            <img src="/images/icon.png" th:src="@{/images/icon.png}" alt="Logo" class="footer-logo-icon" />
             <span>Samarth Deelip Kalegaonkar</span>
           </div>
           <p>
@@ -1087,10 +1049,11 @@
             solutions that make a difference.
           </p>
           <div class="footer-social">
-            <a href="https://github.com/SamK1828" target="_blank" title="GitHub">
+            <a href="https://github.com/SamK1828" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
               <i class="fab fa-github"></i>
             </a>
-            <a href="https://www.linkedin.com/in/samarth-deelip-kalegaonkar/" target="_blank" title="LinkedIn">
+            <a href="https://www.linkedin.com/in/samarth-deelip-kalegaonkar/" target="_blank"
+              rel="noopener noreferrer" aria-label="LinkedIn">
               <i class="fab fa-linkedin-in"></i>
             </a>
             <a href="mailto:kalegaonkarsamarth@gmail.com" title="Email">
@@ -1143,7 +1106,7 @@
 
       <div class="footer-bottom">
         <div class="footer-copyright">
-          <p>&copy; 2025 Samarth Deelip Kalegaonkar. All rights reserved.</p>
+          <p>&copy; <span id="currentYear">2026</span> Samarth Deelip Kalegaonkar. All rights reserved.</p>
         </div>
         <div class="footer-credits">
           <p>Built with <i class="fas fa-heart"></i> using Spring Boot</p>
@@ -1153,7 +1116,7 @@
   </footer>
 
   <!-- JavaScript -->
-  <script src="/js/modern-portfolio.js"></script>
+  <script src="/js/modern-portfolio.js" th:src="@{/js/modern-portfolio.js}"></script>
 </body>
 
 </html>
