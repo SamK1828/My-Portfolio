@@ -632,6 +632,88 @@ body {
   background: var(--bg-secondary)
 }
 
+.experience-section {
+  background: var(--bg-primary)
+}
+
+.education-section {
+  background: var(--bg-tertiary)
+}
+
+.resume-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px
+}
+
+.resume-card {
+  padding: 35px;
+  background: var(--bg-glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-large);
+  backdrop-filter: blur(20px);
+  transition: all var(--transition-normal)
+}
+
+.resume-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary-color);
+  box-shadow: 0 15px 30px var(--shadow-light)
+}
+
+.resume-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 15px
+}
+
+.resume-card h3 {
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  line-height: 1.4
+}
+
+.resume-card-organization {
+  margin-top: 5px;
+  color: var(--text-secondary);
+  font-weight: 500
+}
+
+.resume-card-icon {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-medium);
+  background: rgba(0, 245, 255, .1);
+  color: var(--primary-color);
+  font-size: 1.25rem
+}
+
+.resume-card-meta {
+  margin-bottom: 15px;
+  color: var(--primary-color);
+  font-weight: 600
+}
+
+.resume-card > p:not(.resume-card-meta) {
+  margin-top: 12px;
+  color: var(--text-secondary)
+}
+
+.resume-card ul {
+  padding-left: 20px;
+  color: var(--text-secondary)
+}
+
+.resume-card li + li {
+  margin-top: 10px
+}
+
 .about-section::before {
   position: absolute;
   bottom: 0;
@@ -1034,6 +1116,10 @@ body {
 .footer-social, .project-links {
   display: flex;
   gap: 15px
+}
+
+.footer-social {
+  flex-wrap: wrap
 }
 
 .project-link {
@@ -1706,6 +1792,10 @@ body {
     --container-padding: 30px
   }
 
+  .nav-links {
+    gap: 18px
+  }
+
   .hero-container {
     gap: 60px;
     grid-template-columns: 1fr 0.8fr
@@ -1748,6 +1838,20 @@ body {
 
   .footer-links {
     grid-template-columns: repeat(2, 1fr)
+  }
+}
+
+@media (max-width:900px) {
+  .contact-content {
+    grid-template-columns: 1fr
+  }
+
+  .nav-links {
+    display: none
+  }
+
+  .mobile-menu-toggle {
+    display: flex
   }
 }
 

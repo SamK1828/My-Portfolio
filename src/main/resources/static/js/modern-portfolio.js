@@ -44,12 +44,11 @@ function initTypingAnimation() {
   if (!typingText || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const roles = [
-    "Java Full Stack Developer",
+    "Java Backend Developer",
     "Software Engineer",
-    "Problem Solver",
-    "Tech Enthusiast",
-    "Spring Boot Expert",
-    "Database Designer",
+    "Spring Boot Developer",
+    "REST API Developer",
+    "Java Programmer",
   ];
 
   let roleIndex = 0;

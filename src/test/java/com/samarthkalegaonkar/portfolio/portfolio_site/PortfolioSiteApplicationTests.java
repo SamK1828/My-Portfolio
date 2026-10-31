@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.hamcrest.Matchers.containsString;
@@ -24,7 +25,10 @@ class PortfolioSiteApplicationTests {
 		mockMvc.perform(get("/"))
 				.andExpect(status().isOk())
 				.andExpect(view().name("index"))
-				.andExpect(content().string(containsString("Samarth Deelip Kalegaonkar")));
+				.andExpect(content().string(containsString("Samarth Deelip Kalegaonkar")))
+				.andExpect(content().string(containsString("Programmer Analyst Trainee")))
+				.andExpect(content().string(containsString("React + Spring Boot Student Manager")))
+				.andExpect(content().string(containsString("Java Object-Oriented Programming")));
 	}
 
 	@Test
@@ -44,6 +48,7 @@ class PortfolioSiteApplicationTests {
 	@Test
 	void servesResumeDownload() throws Exception {
 		mockMvc.perform(get("/files/SamarthDeelipKalegaonkarResume.pdf"))
-				.andExpect(status().isOk());
+				.andExpect(status().isOk())
+				.andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PDF));
 	}
 }
