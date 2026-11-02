@@ -52,7 +52,7 @@ function Navbar({ theme, onToggleTheme }) {
     <nav id="navbar" className={scrolled ? 'scrolled' : undefined} aria-label="Primary navigation">
       <div className="nav-container">
         <a className="logo" href="#home" onClick={closeMenu}>
-          <img src="/images/icon.png" alt="" className="logo-icon" />
+          <img src={`/images/logo-${theme}.png`} alt="" className="logo-icon" />
           Portfolio.
         </a>
         <ul className={`nav-links${menuOpen ? ' active' : ''}`} id="navLinks">

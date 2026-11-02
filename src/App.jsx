@@ -41,6 +41,8 @@ function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    const favicon = document.querySelector("link[rel='icon']");
+    if (favicon) favicon.href = `/images/logo-${theme}.png`;
     try {
       window.localStorage.setItem('portfolio-theme', theme);
     } catch (error) {
@@ -2733,7 +2735,7 @@ function App() {
             <div className={'footer-logo'}>
               
             
-              <img src={'/images/icon.png'} alt={'Logo'} className={'footer-logo-icon'} />
+              <img src={`/images/logo-${theme}.png`} alt="" className={'footer-logo-icon'} />
               
             
               <span>

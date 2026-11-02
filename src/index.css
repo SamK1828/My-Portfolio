@@ -47,6 +47,7 @@
   color-scheme: dark;
   --font-body: 'DM Sans', 'Segoe UI', sans-serif;
   --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --portfolio-cursor: url('/images/cursor-dark.png');
   --primary-color: #00f5ff;
   --primary-dark: #00d4db;
   --secondary-color: #ff6b35;
@@ -76,6 +77,7 @@
 
 [data-theme='light'] {
   color-scheme: light;
+  --portfolio-cursor: url('/images/cursor-light.png');
   --primary-color: #4565a8;
   --primary-dark: #354f87;
   --secondary-color: #b65f4c;
@@ -150,6 +152,25 @@ body {
   line-height: 1.6;
   font-size: 16px;
   transition: background-color var(--transition-normal), color var(--transition-normal)
+}
+
+body,
+body *,
+body a:any-link,
+body button,
+body .btn,
+body .theme-toggle,
+body .mobile-menu-toggle,
+body input[type='button'],
+body input[type='submit'],
+body input[type='reset'] {
+  cursor: var(--portfolio-cursor) 14 14, auto
+}
+
+input:not([type='button']):not([type='submit']):not([type='reset']):not([type='checkbox']):not([type='radio']),
+textarea,
+[contenteditable='true'] {
+  cursor: text
 }
 
 .scroll-progress {
@@ -276,6 +297,7 @@ p {
   width: 40px;
   height: 40px;
   border-radius: 50%;
+  object-fit: cover;
   border: 2px solid var(--primary-color)
 }
 
@@ -1948,7 +1970,9 @@ p {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 2px solid var(--primary-color)
+  object-fit: cover;
+  border: 2px solid var(--primary-color);
+  transition: transform var(--transition-normal)
 }
 
 .footer-bottom, .nav-links.active {
@@ -2201,6 +2225,8 @@ p {
   }
 
   .hero-container {
+    display: flex;
+    flex-direction: column;
     gap: 40px;
     text-align: center;
     padding: 0 20px
@@ -2317,6 +2343,40 @@ p {
     gap: 15px;
     text-align: center
   }
+}
+
+@media (max-width:768px), (min-width:769px) and (max-width:900px) and (orientation:portrait) {
+  .hero-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    text-align: center
+  }
+
+  .hero-content,
+  .hero-text {
+    display: contents
+  }
+
+  .hero-title { order: 1 }
+  .hero-subtitle {
+    order: 2;
+    margin-bottom: 0
+  }
+  .hero-image { order: 3 }
+  .typing-animation {
+    order: 4;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 0;
+    text-align: center
+  }
+  .hero-description {
+    order: 5;
+    margin-bottom: 0
+  }
+  .hero-buttons { order: 6 }
+  .social-links { order: 7 }
 }
 
 @media (min-width:769px) {
