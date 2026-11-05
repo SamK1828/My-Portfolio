@@ -1629,6 +1629,19 @@ function App() {
             
           
             <div className={'project-image'}>
+              <div className={'project-overlay'}>
+                <div className={'project-links'}>
+                  <a
+                    href={'https://github.com/SamK1828/Potato-Leaf-Disease-Detection'}
+                    className={'project-link'}
+                    target={'_blank'}
+                    rel={'noopener noreferrer'}
+                    aria-label={'View Potato Leaf Disease Detection on GitHub'}
+                  >
+                    <i className={'fab fa-github'} aria-hidden={'true'}></i>
+                  </a>
+                </div>
+              </div>
               
             
               <div className={'project-icon'}>
@@ -1653,6 +1666,18 @@ function App() {
                   Potato Leaf Disease Detection
                 </h3>
                 
+                <div className={'project-quick-actions'}>
+                  <a
+                    href={'https://github.com/SamK1828/Potato-Leaf-Disease-Detection'}
+                    className={'quick-action-btn github-btn'}
+                    target={'_blank'}
+                    rel={'noopener noreferrer'}
+                    title={'GitHub Repository'}
+                    aria-label={'View Potato Leaf Disease Detection on GitHub'}
+                  >
+                    <i className={'fab fa-github'} aria-hidden={'true'}></i>
+                  </a>
+                </div>
             
               </div>
               
@@ -1723,6 +1748,19 @@ function App() {
             
           
             <div className={'project-image'}>
+              <div className={'project-overlay'}>
+                <div className={'project-links'}>
+                  <a
+                    href={'https://github.com/SamK1828/My-Portfolio'}
+                    className={'project-link'}
+                    target={'_blank'}
+                    rel={'noopener noreferrer'}
+                    aria-label={'View Modern Portfolio Website on GitHub'}
+                  >
+                    <i className={'fab fa-github'} aria-hidden={'true'}></i>
+                  </a>
+                </div>
+              </div>
               
             
               <div className={'project-icon'}>
@@ -1747,6 +1785,18 @@ function App() {
                   Modern Portfolio Website
                 </h3>
                 
+                <div className={'project-quick-actions'}>
+                  <a
+                    href={'https://github.com/SamK1828/My-Portfolio'}
+                    className={'quick-action-btn github-btn'}
+                    target={'_blank'}
+                    rel={'noopener noreferrer'}
+                    title={'GitHub Repository'}
+                    aria-label={'View Modern Portfolio Website on GitHub'}
+                  >
+                    <i className={'fab fa-github'} aria-hidden={'true'}></i>
+                  </a>
+                </div>
             
               </div>
               
@@ -1848,6 +1898,19 @@ function App() {
             
           
             <div className={'project-image'}>
+              <div className={'project-overlay'}>
+                <div className={'project-links'}>
+                  <a
+                    href={'https://github.com/SamK1828/Facial-Recognition-Attendance-System'}
+                    className={'project-link'}
+                    target={'_blank'}
+                    rel={'noopener noreferrer'}
+                    aria-label={'View Facial Recognition Attendance System on GitHub'}
+                  >
+                    <i className={'fab fa-github'} aria-hidden={'true'}></i>
+                  </a>
+                </div>
+              </div>
               
             
               <div className={'project-icon'}>
@@ -1872,6 +1935,18 @@ function App() {
                   Facial Recognition Attendance System
                 </h3>
                 
+                <div className={'project-quick-actions'}>
+                  <a
+                    href={'https://github.com/SamK1828/Facial-Recognition-Attendance-System'}
+                    className={'quick-action-btn github-btn'}
+                    target={'_blank'}
+                    rel={'noopener noreferrer'}
+                    title={'GitHub Repository'}
+                    aria-label={'View Facial Recognition Attendance System on GitHub'}
+                  >
+                    <i className={'fab fa-github'} aria-hidden={'true'}></i>
+                  </a>
+                </div>
               
                 
             
@@ -1994,6 +2069,18 @@ function App() {
                   React + Spring Boot Student Manager
                 </h3>
                 
+                <div className={'project-quick-actions'}>
+                  <a
+                    href={'https://github.com/SamK1828/React-SpringBoot-Student-Manager'}
+                    className={'quick-action-btn github-btn'}
+                    target={'_blank'}
+                    rel={'noopener noreferrer'}
+                    title={'GitHub Repository'}
+                    aria-label={'View React and Spring Boot Student Manager on GitHub'}
+                  >
+                    <i className={'fab fa-github'} aria-hidden={'true'}></i>
+                  </a>
+                </div>
             
               </div>
               
@@ -2108,6 +2195,18 @@ function App() {
                   Care and Cure Hospital Management System
                 </h3>
                 
+                <div className={'project-quick-actions'}>
+                  <a
+                    href={'https://github.com/springboardmentor414/CareAndCureHospitalManagementApp'}
+                    className={'quick-action-btn github-btn'}
+                    target={'_blank'}
+                    rel={'noopener noreferrer'}
+                    title={'GitHub Repository'}
+                    aria-label={'View Care and Cure Hospital Management System on GitHub'}
+                  >
+                    <i className={'fab fa-github'} aria-hidden={'true'}></i>
+                  </a>
+                </div>
             
               </div>
               
