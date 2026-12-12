@@ -1,14 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { FaMoon, FaSun } from 'react-icons/fa';
+import { FaMoon, FaSun } from 'react-icons/fa6';
 
 const links = [
-  ['Home', 'home'],
-  ['About', 'about'],
   ['Experience', 'experience'],
-  ['Education', 'education'],
-  ['Skills', 'skills'],
   ['Projects', 'projects'],
-  ['Achievements', 'achievements'],
+  ['Skills', 'skills'],
   ['Contact', 'contact'],
 ];
 
@@ -23,8 +19,8 @@ function Navbar({ theme, onToggleTheme }) {
       setScrolled(window.scrollY > 50);
 
       let current = 'home';
-      document.querySelectorAll('section[id]').forEach((section) => {
-        if (window.scrollY >= section.offsetTop - 200) current = section.id;
+      document.querySelectorAll('main section[id]').forEach((section) => {
+        if (window.scrollY >= section.offsetTop - 140) current = section.id;
       });
       setActiveSection(current);
     };
@@ -51,9 +47,16 @@ function Navbar({ theme, onToggleTheme }) {
   return (
     <nav id="navbar" className={scrolled ? 'scrolled' : undefined} aria-label="Primary navigation">
       <div className="nav-container">
-        <a className="logo" href="#home" onClick={closeMenu}>
-          <img src={`/images/logo-${theme}.png`} alt="" className="logo-icon" />
-          Portfolio.
+        <a className="logo" href="#home" onClick={closeMenu} aria-label="Samarth Kalegaonkar home">
+          <img
+            src={`/images/logo-${theme}.webp`}
+            alt=""
+            className="logo-icon"
+            width="36"
+            height="36"
+          />
+          <span className="logo-name">Samarth Kalegaonkar</span>
+          <span className="logo-mark" aria-hidden="true">SK</span>
         </a>
         <ul className={`nav-links${menuOpen ? ' active' : ''}`} id="navLinks">
           {links.map(([label, id]) => (

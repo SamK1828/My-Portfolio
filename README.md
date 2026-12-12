@@ -1,11 +1,13 @@
-# Samarth Kalegaonkar | Portfolio
+# Samarth Deelip Kalegaonkar | Java Backend Developer
 
-A responsive personal portfolio built with React and Vite. It showcases the developer's background, skills, projects, achievements, and downloadable resume.
+A responsive Java-backend-focused portfolio built with React and Vite. It presents experience, selected Java projects, skills, education, certifications, contact links, and a downloadable résumé. The interface supports dark and light themes, reduced-motion preferences, keyboard navigation, and touch layouts.
+
+Use Node.js 20.19+ or 22.12+ (`.nvmrc` selects 22.12.0).
 
 ## Run locally
 
 ```shell
-npm install
+npm ci
 npm run dev
 ```
 
@@ -16,17 +18,25 @@ Open the local URL printed by Vite.
 ```shell
 npm run lint
 npm run build
+npm run preview
 ```
 
-The production-ready static site is generated in `dist/` and can be deployed to any static web host.
+The production site is generated in `dist/`. There is currently no automated test script in `package.json`.
+
+## Page structure
+
+Home, About, Experience, Selected Projects, Skills, Education, Certifications, and Contact.
+
+Project cards distinguish documented personal contributions from team-level project features. For setup instructions and technical details, use each linked source repository's README. The hospital project requires its own source repository and MySQL configuration to run locally; it is not included in this portfolio repository.
 
 ## Project layout
 
-- `src/App.jsx` — portfolio sections and page interactions
-- `src/components/Navbar.jsx` — responsive navigation
-- `src/index.css` — portfolio styles, themes, and motion
-- `public/images/` — profile image and site icons
-- `public/files/` — downloadable resume
+- `src/App.jsx` — page content, interactions, and portfolio project summaries
+- `src/components/Navbar.jsx` — responsive navigation and theme control
+- `src/index.css` — portfolio styles, responsive layouts, themes, and motion preferences
+- `public/images/` — optimized profile, theme logos, and social preview image
+- `public/files/` — downloadable résumé
+- `reference-assets/images/` — original design assets retained outside the deployed public directory
 
 ## Contact
 

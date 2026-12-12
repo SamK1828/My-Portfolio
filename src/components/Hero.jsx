@@ -37,7 +37,7 @@
 //             <FaHandshake className="inline-block mr-2" />Hire Me
 //           </button>
 //           <button className="px-6 py-3 border-2 border-cyan-400 text-cyan-400 font-semibold rounded-md hover:bg-cyan-400 hover:text-black transition-all">
-//             <FaDownload className="inline-block mr-2" />Download CV
+//             <FaDownload className="inline-block mr-2" />Download Résumé
 //           </button>
 //         </div>
 //       </div>
@@ -157,7 +157,7 @@ const Hero = () => {
           </button>
           <button className="px-6 py-3 border-2 border-cyan-400 text-cyan-400 font-semibold rounded-md hover:bg-cyan-400 hover:text-black transition-all flex items-center justify-center gap-2">
             <FaDownload className="inline-block" />
-            Download CV
+            Download Résumé
           </button>
         </div>
       </div>
@@ -184,7 +184,7 @@ const Hero = () => {
         <div className="relative w-[350px] h-[350px] rounded-full overflow-hidden border-cyan-300">
 
           <img
-            src="/images/Profile.jpeg"
+            src="/images/Profile.webp"
             alt="Samarth Kalegaonkar"
             className="w-full h-full object-cover object-top brightness-110 contrast-110 hover:scale-105 transition-all duration-500"
           />
