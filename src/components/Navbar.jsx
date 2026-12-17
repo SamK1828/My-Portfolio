@@ -1,53 +1,83 @@
 import { useEffect, useRef, useState } from 'react';
 import { FaMoon, FaSun } from 'react-icons/fa6';
-
-const links = [
-  ['Experience', 'experience'],
-  ['Projects', 'projects'],
-  ['Skills', 'skills'],
-  ['Contact', 'contact'],
-];
+import { navLinks, siteInfo } from '../data/portfolio.js';
 
 function Navbar({ theme, onToggleTheme }) {
   const [activeSection, setActiveSection] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const navRef = useRef(null);
   const toggleRef = useRef(null);
 
   useEffect(() => {
     const updateNavigation = () => {
       setScrolled(window.scrollY > 50);
 
+      const sections = Array.from(document.querySelectorAll('main section[id]'));
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
+
+      if (atBottom && sections.length > 0) {
+        setActiveSection(sections[sections.length - 1].id);
+        return;
+      }
+
       let current = 'home';
-      document.querySelectorAll('main section[id]').forEach((section) => {
+      sections.forEach((section) => {
         if (window.scrollY >= section.offsetTop - 140) current = section.id;
       });
       setActiveSection(current);
     };
 
     window.addEventListener('scroll', updateNavigation, { passive: true });
+    window.addEventListener('resize', updateNavigation);
     updateNavigation();
-    return () => window.removeEventListener('scroll', updateNavigation);
+    return () => {
+      window.removeEventListener('scroll', updateNavigation);
+      window.removeEventListener('resize', updateNavigation);
+    };
   }, []);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
+
     const closeOnEscape = (event) => {
       if (event.key === 'Escape') {
         setMenuOpen(false);
         toggleRef.current?.focus();
       }
     };
+
+    const closeOnOutsideClick = (event) => {
+      if (navRef.current && !navRef.current.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    };
+
     document.addEventListener('keydown', closeOnEscape);
-    return () => document.removeEventListener('keydown', closeOnEscape);
+    document.addEventListener('pointerdown', closeOnOutsideClick);
+    return () => {
+      document.removeEventListener('keydown', closeOnEscape);
+      document.removeEventListener('pointerdown', closeOnOutsideClick);
+    };
   }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <nav id="navbar" className={scrolled ? 'scrolled' : undefined} aria-label="Primary navigation">
+    <nav
+      ref={navRef}
+      id="navbar"
+      className={scrolled ? 'scrolled' : undefined}
+      aria-label="Primary navigation"
+    >
       <div className="nav-container">
-        <a className="logo" href="#home" onClick={closeMenu} aria-label="Samarth Kalegaonkar home">
+        <a
+          className="logo"
+          href="#home"
+          onClick={closeMenu}
+          aria-label={`${siteInfo.shortName} home`}
+        >
           <img
             src={`/images/logo-${theme}.webp`}
             alt=""
@@ -55,11 +85,11 @@ function Navbar({ theme, onToggleTheme }) {
             width="36"
             height="36"
           />
-          <span className="logo-name">Samarth Kalegaonkar</span>
-          <span className="logo-mark" aria-hidden="true">SK</span>
+          <span className="logo-name">{siteInfo.shortName}</span>
+          <span className="logo-mark" aria-hidden="true">{siteInfo.monogram}</span>
         </a>
         <ul className={`nav-links${menuOpen ? ' active' : ''}`} id="navLinks">
-          {links.map(([label, id]) => (
+          {navLinks.map(({ label, id }) => (
             <li key={id}>
               <a
                 href={`#${id}`}

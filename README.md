@@ -17,11 +17,12 @@ Open the local URL printed by Vite.
 
 ```shell
 npm run lint
+npm test
 npm run build
 npm run preview
 ```
 
-The production site is generated in `dist/`. There is currently no automated test script in `package.json`.
+The production site is generated in `dist/`.
 
 ## Page structure
 
@@ -31,8 +32,10 @@ Project cards distinguish documented personal contributions from team-level proj
 
 ## Project layout
 
-- `src/App.jsx` — page content, interactions, and portfolio project summaries
-- `src/components/Navbar.jsx` — responsive navigation and theme control
+- `src/App.jsx` — root layout, theme toggling, scroll progress, and section composition
+- `src/data/portfolio.js` — structured content for experience, projects, skills, education, and certifications
+- `src/components/` — modular section components, navigation bar, and copy controls
+- `src/App.test.jsx` — Vitest + Testing Library smoke tests
 - `src/index.css` — portfolio styles, responsive layouts, themes, and motion preferences
 - `public/images/` — optimized profile, theme logos, and social preview image
 - `public/files/` — downloadable résumé
