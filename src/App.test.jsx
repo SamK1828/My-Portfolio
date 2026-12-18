@@ -55,7 +55,71 @@ describe('Portfolio application', () => {
     expect(menuButton).toHaveAttribute('aria-expanded', 'false');
   });
 
-  it('copies email, phone, and local Maven command to clipboard', async () => {
+  it('displays Cognizant Programmer Analyst promotion in About and Experience', () => {
+    render(<App />);
+
+    expect(screen.getByText('Programmer Analyst at Cognizant')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Programmer Analyst' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('December 2026 – Present')).toBeInTheDocument();
+    expect(screen.getByText('Programmer Analyst Trainee')).toBeInTheDocument();
+    expect(screen.getByText('December 2025 – December 2026')).toBeInTheDocument();
+  });
+
+  it('keeps core project details while removing walkthrough subsections', () => {
+    render(<App />);
+
+    expect(screen.getByText('What I built')).toBeInTheDocument();
+    expect(screen.getByText('Problem')).toBeInTheDocument();
+    expect(screen.getByText('Technical decision')).toBeInTheDocument();
+    expect(screen.getByText('Verification')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Run locally' })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('heading', { name: 'Documented local workflow' }),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Verification and scope' })).not.toBeInTheDocument();
+  });
+
+  it('activates spotlight and blueprint grid on pointer interaction', () => {
+    const rafSpy = vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+      cb(0);
+      return 1;
+    });
+    const { container } = render(<App />);
+
+    const spotlight = container.querySelector('.cursor-spotlight');
+    const grid = container.querySelector('.blueprint-grid');
+
+    const touchMove = Object.assign(new Event('pointermove'), {
+      clientX: 180,
+      clientY: 240,
+      pointerType: 'touch',
+    });
+    window.dispatchEvent(touchMove);
+
+    expect(spotlight).toHaveClass('is-active');
+    expect(grid).toHaveClass('is-active');
+    expect(spotlight.style.getPropertyValue('--spotlight-x')).toBe('180px');
+    expect(spotlight.style.getPropertyValue('--spotlight-y')).toBe('240px');
+    rafSpy.mockRestore();
+  });
+
+  it('filters certifications by issuer and toggles show all certifications', () => {
+    render(<App />);
+
+    expect(screen.getByText('NPTEL - Programming in Java')).toBeInTheDocument();
+    expect(screen.queryByText('Java Data Structures')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /show all 7 certifications/i }));
+    expect(screen.getByText('Java Data Structures')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /nptel 3/i }));
+    expect(screen.getByText('Problem Solving through Programming in C')).toBeInTheDocument();
+    expect(screen.queryByText('Java Foundation Certification')).not.toBeInTheDocument();
+  });
+
+  it('copies email and phone to clipboard', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', {
       configurable: true,
@@ -70,11 +134,6 @@ describe('Portfolio application', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /copy phone number/i }));
     await waitFor(() => expect(writeText).toHaveBeenCalledWith(siteInfo.phone));
-
-    fireEvent.click(screen.getByRole('button', { name: /copy maven build and run command/i }));
-    await waitFor(() =>
-      expect(writeText).toHaveBeenCalledWith('mvn clean install && mvn spring-boot:run'),
-    );
   });
 
   it('has all referenced public assets present on disk', () => {

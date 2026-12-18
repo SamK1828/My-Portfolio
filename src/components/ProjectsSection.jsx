@@ -1,6 +1,5 @@
 import { FaArrowRight, FaBuilding, FaDatabase, FaLaptopCode } from 'react-icons/fa6';
 import { otherProjects, selectedProjects } from '../data/portfolio.js';
-import CopyButton from './CopyButton.jsx';
 import SectionHeading from './SectionHeading.jsx';
 import TechnologyTags from './TechnologyTags.jsx';
 
@@ -64,35 +63,6 @@ function ProjectsSection() {
                       </div>
                     ))}
                   </dl>
-                )}
-                {project.walkthrough && (
-                  <div className="project-walkthrough">
-                    <div className="project-walkthrough-header">
-                      <h4>{project.walkthrough.heading}</h4>
-                      {project.walkthrough.copyCommand && (
-                        <CopyButton
-                          value={project.walkthrough.copyCommand}
-                          label="Maven build and run command"
-                          idleText="Copy command"
-                          className="copy-btn copy-btn-inline"
-                        />
-                      )}
-                    </div>
-                    {project.walkthrough.steps && (
-                      <ol>
-                        {project.walkthrough.steps.map((step, index) => (
-                          <li key={index}>
-                            {step.prefix}
-                            <code>{step.code}</code>
-                            {step.middle}
-                            {step.code2 && <code>{step.code2}</code>}
-                            {step.suffix}
-                          </li>
-                        ))}
-                      </ol>
-                    )}
-                    <p>{project.walkthrough.note}</p>
-                  </div>
                 )}
                 <TechnologyTags items={project.technologies} />
               </article>

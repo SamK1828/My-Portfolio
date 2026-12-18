@@ -25,7 +25,20 @@ function ExperienceSection() {
                   <Icon className="resume-card-icon" aria-hidden="true" />
                 </div>
                 <p className="resume-card-meta">{item.meta}</p>
-                <ul>
+                {item.roles && (
+                  <ul className="experience-roles" aria-label={`Role progression at ${item.organization}`}>
+                    {item.roles.map((role) => (
+                      <li className="experience-role-item" key={`${role.title}-${role.period}`}>
+                        <span className="experience-role-title">
+                          <strong>{role.title}</strong>
+                          {role.badge && <span className="experience-role-badge">{role.badge}</span>}
+                        </span>
+                        <span className="experience-role-period">{role.period}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <ul className="experience-highlights">
                   {item.highlights.map((highlight) => (
                     <li key={highlight}>{highlight}</li>
                   ))}

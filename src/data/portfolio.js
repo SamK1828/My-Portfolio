@@ -39,7 +39,7 @@ export const aboutProfile = {
     {
       key: 'role',
       label: 'Current role',
-      value: 'Programmer Analyst Trainee at Cognizant',
+      value: 'Programmer Analyst at Cognizant',
     },
     {
       key: 'email',
@@ -53,10 +53,21 @@ export const aboutProfile = {
 export const experiences = [
   {
     id: 'cognizant',
-    title: 'Programmer Analyst Trainee',
+    title: 'Programmer Analyst',
     organization: 'Cognizant',
     meta: 'December 2025 – Present',
     iconKey: 'briefcase',
+    roles: [
+      {
+        title: 'Programmer Analyst',
+        period: 'December 2026 – Present',
+        badge: 'Promoted',
+      },
+      {
+        title: 'Programmer Analyst Trainee',
+        period: 'December 2025 – December 2026',
+      },
+    ],
     highlights: [
       'Contribute to application development and delivery for an enterprise client engagement.',
       'Support Spring Boot vulnerability remediation activities.',
@@ -106,30 +117,6 @@ export const selectedProjects = [
         value: 'Completed the project review during the internship, as listed in my résumé.',
       },
     ],
-    walkthrough: {
-      heading: 'Run locally',
-      steps: [
-        {
-          prefix: 'Set up MySQL and configure the database connection in ',
-          code: 'application.properties',
-          suffix: '.',
-        },
-        {
-          prefix: 'Build and start the project with ',
-          code: 'mvn clean install',
-          middle: ' and ',
-          code2: 'mvn spring-boot:run',
-          suffix: '.',
-        },
-        {
-          prefix: 'Open the documented local app at ',
-          code: 'localhost:9093',
-          suffix: '.',
-        },
-      ],
-      copyCommand: 'mvn clean install && mvn spring-boot:run',
-      note: 'The repository README documents the local workflow and patient, doctor, and admin routes. A configured database is required.',
-    },
     technologies: ['Java 17', 'Spring Boot 3', 'Spring Data JPA', 'Thymeleaf', 'MySQL 8', 'Maven'],
   },
   {
@@ -141,10 +128,6 @@ export const selectedProjects = [
       'A contact manager with a React frontend and Spring Boot JSON API. Its README documents account registration and sign-in, contact CRUD, search, favorites, tags, and per-account ownership checks.',
     sourceUrl: 'https://github.com/SamK1828/Smart-Contact-Manager',
     sourceLabel: 'Smart Contact Manager',
-    walkthrough: {
-      heading: 'Documented local workflow',
-      note: 'Run MySQL, start the backend on port 8282, then run the Vite frontend on port 5173. The repository README contains environment setup and commands for both applications.',
-    },
     technologies: ['Java', 'Spring Boot', 'React', 'MySQL', 'Session Authentication', 'CSRF'],
   },
   {
@@ -156,10 +139,6 @@ export const selectedProjects = [
       'A team-built student management system. The README credits me as frontend developer and tester; my commit history documents login and registration pages, protected routes, an auth service, and a frontend service refactor.',
     sourceUrl: 'https://github.com/SamK1828/React-SpringBoot-Student-Manager',
     sourceLabel: 'React and Spring Boot Student Manager',
-    walkthrough: {
-      heading: 'Verification and scope',
-      note: 'The repository includes a Spring Boot context-load test. The README describes team-level CRUD, search, and marks filtering; it does not attribute each feature to one contributor.',
-    },
     technologies: ['Java', 'Spring Boot', 'React', 'Tailwind CSS', 'MySQL', 'JUnit'],
   },
 ];
@@ -201,25 +180,29 @@ export const skillGroups = [
     id: 'java-spring',
     title: 'Java & Spring',
     iconKey: 'java',
-    items: 'Java, Spring Boot, Spring MVC, Spring Data JPA, Spring Security, Hibernate, AOP',
+    spanClass: 'bento-span-7 bento-featured',
+    tags: ['Java', 'Spring Boot', 'Spring MVC', 'Spring Data JPA', 'Spring Security', 'Hibernate', 'AOP'],
   },
   {
     id: 'apis-persistence',
     title: 'APIs & Persistence',
     iconKey: 'database',
-    items: 'REST API design, MySQL, H2, relational data, microservices',
+    spanClass: 'bento-span-5',
+    tags: ['REST API design', 'MySQL', 'H2', 'Relational data', 'Microservices'],
   },
   {
     id: 'testing',
     title: 'Testing',
     iconKey: 'vial',
-    items: 'JUnit 5, Mockito, Postman',
+    spanClass: 'bento-span-4',
+    tags: ['JUnit 5', 'Mockito', 'Postman'],
   },
   {
     id: 'build-delivery',
     title: 'Build & Delivery',
     iconKey: 'code',
-    items: 'Maven, Git, GitHub, Bitbucket, Jira, Jenkins, Spinnaker, CI/CD',
+    spanClass: 'bento-span-4',
+    tags: ['Maven', 'Git', 'GitHub', 'Bitbucket', 'Jira', 'Jenkins', 'Spinnaker', 'CI/CD'],
   },
 ];
 

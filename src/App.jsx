@@ -14,7 +14,7 @@ import SkillsSection from './components/SkillsSection.jsx';
 
 const REVEAL_SELECTOR = [
   '.section-header',
-  '.about-card-full',
+  '.about-bento-card',
   '.resume-card',
   '.portfolio-project-card',
   '.other-project-card',
@@ -30,6 +30,8 @@ function App() {
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [tapEffect, setTapEffect] = useState(null);
   const scrollProgressRef = useRef(null);
+  const blueprintRef = useRef(null);
+  const spotlightRef = useRef(null);
   const tapEffectSequence = useRef(0);
 
   useEffect(() => {
@@ -144,6 +146,51 @@ function App() {
     };
   }, []);
 
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    let frameId = 0;
+    const updateSpotlight = (clientX, clientY) => {
+      cancelAnimationFrame(frameId);
+      frameId = requestAnimationFrame(() => {
+        [spotlightRef.current, blueprintRef.current].forEach((element) => {
+          if (!element) return;
+          element.style.setProperty('--spotlight-x', `${clientX}px`);
+          element.style.setProperty('--spotlight-y', `${clientY}px`);
+          element.classList.add('is-active');
+        });
+      });
+    };
+
+    const handlePointerMove = (event) => {
+      if (typeof event.clientX !== 'number' || typeof event.clientY !== 'number') return;
+      updateSpotlight(event.clientX, event.clientY);
+    };
+
+    const handlePointerDown = (event) => {
+      if (event.pointerType === 'touch' && typeof event.clientX === 'number' && typeof event.clientY === 'number') {
+        updateSpotlight(event.clientX, event.clientY);
+      }
+    };
+
+    const handlePointerLeave = (event) => {
+      if (event.pointerType === 'touch') return;
+      cancelAnimationFrame(frameId);
+      spotlightRef.current?.classList.remove('is-active');
+      blueprintRef.current?.classList.remove('is-active');
+    };
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    window.addEventListener('pointerdown', handlePointerDown, { passive: true });
+    document.addEventListener('pointerleave', handlePointerLeave);
+    return () => {
+      cancelAnimationFrame(frameId);
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('pointerleave', handlePointerLeave);
+    };
+  }, []);
+
   const toggleTheme = () => {
     const nextTheme = theme === 'dark' ? 'light' : 'dark';
     const updateTheme = () => {
@@ -166,6 +213,8 @@ function App() {
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <div className="bg-animation" aria-hidden="true"></div>
+      <div className="blueprint-grid" aria-hidden="true" ref={blueprintRef}></div>
+      <div className="cursor-spotlight" aria-hidden="true" ref={spotlightRef}></div>
       <div className="scroll-progress" aria-hidden="true" ref={scrollProgressRef}>
         <span></span>
       </div>
