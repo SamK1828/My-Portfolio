@@ -102,6 +102,18 @@ describe('Portfolio application', () => {
     expect(grid).toHaveClass('is-active');
     expect(spotlight.style.getPropertyValue('--spotlight-x')).toBe('180px');
     expect(spotlight.style.getPropertyValue('--spotlight-y')).toBe('240px');
+
+    const fingerSlide = Object.assign(new Event('touchmove'), {
+      touches: [{ clientX: 95, clientY: 310 }],
+    });
+    window.dispatchEvent(fingerSlide);
+    expect(spotlight.style.getPropertyValue('--spotlight-x')).toBe('95px');
+    expect(spotlight.style.getPropertyValue('--spotlight-y')).toBe('310px');
+
+    window.dispatchEvent(new Event('touchend'));
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: 320 });
+    window.dispatchEvent(new Event('scroll'));
+    expect(spotlight.style.getPropertyValue('--spotlight-x')).not.toBe('95px');
     rafSpy.mockRestore();
   });
 

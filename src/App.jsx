@@ -150,27 +150,67 @@ function App() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
     let frameId = 0;
-    const updateSpotlight = (clientX, clientY) => {
+    let isTouching = false;
+    let hasTouchInput = false;
+
+    const applySpotlight = (clientX, clientY) => {
       cancelAnimationFrame(frameId);
       frameId = requestAnimationFrame(() => {
         [spotlightRef.current, blueprintRef.current].forEach((element) => {
           if (!element) return;
-          element.style.setProperty('--spotlight-x', `${clientX}px`);
-          element.style.setProperty('--spotlight-y', `${clientY}px`);
+          element.style.setProperty('--spotlight-x', `${Math.round(clientX)}px`);
+          element.style.setProperty('--spotlight-y', `${Math.round(clientY)}px`);
           element.classList.add('is-active');
         });
       });
     };
 
+    const getEventCoords = (event) => {
+      const point = event.touches?.[0] ?? event.changedTouches?.[0] ?? event;
+      if (typeof point?.clientX !== 'number' || typeof point?.clientY !== 'number') return null;
+      return { x: point.clientX, y: point.clientY };
+    };
+
     const handlePointerMove = (event) => {
-      if (typeof event.clientX !== 'number' || typeof event.clientY !== 'number') return;
-      updateSpotlight(event.clientX, event.clientY);
+      if (event.pointerType === 'touch') hasTouchInput = true;
+      const coords = getEventCoords(event);
+      if (coords) applySpotlight(coords.x, coords.y);
     };
 
     const handlePointerDown = (event) => {
-      if (event.pointerType === 'touch' && typeof event.clientX === 'number' && typeof event.clientY === 'number') {
-        updateSpotlight(event.clientX, event.clientY);
+      if (event.pointerType === 'touch') {
+        isTouching = true;
+        hasTouchInput = true;
+        const coords = getEventCoords(event);
+        if (coords) applySpotlight(coords.x, coords.y);
       }
+    };
+
+    const handleTouchStart = (event) => {
+      isTouching = true;
+      hasTouchInput = true;
+      const coords = getEventCoords(event);
+      if (coords) applySpotlight(coords.x, coords.y);
+    };
+
+    const handleTouchMove = (event) => {
+      isTouching = true;
+      hasTouchInput = true;
+      const coords = getEventCoords(event);
+      if (coords) applySpotlight(coords.x, coords.y);
+    };
+
+    const handleTouchEnd = () => {
+      isTouching = false;
+    };
+
+    const handleScroll = () => {
+      if (isTouching) return;
+      if (!hasTouchInput && window.innerWidth > 768) return;
+      const scrollY = window.scrollY;
+      const x = window.innerWidth * (0.5 + Math.sin(scrollY * 0.004) * 0.24);
+      const y = window.innerHeight * (0.38 + Math.cos(scrollY * 0.003) * 0.22);
+      applySpotlight(x, y);
     };
 
     const handlePointerLeave = (event) => {
@@ -180,13 +220,23 @@ function App() {
       blueprintRef.current?.classList.remove('is-active');
     };
 
-    window.addEventListener('pointermove', handlePointerMove, { passive: true });
-    window.addEventListener('pointerdown', handlePointerDown, { passive: true });
+    window.addEventListener('pointermove', handlePointerMove, { capture: true, passive: true });
+    window.addEventListener('pointerdown', handlePointerDown, { capture: true, passive: true });
+    window.addEventListener('touchstart', handleTouchStart, { capture: true, passive: true });
+    window.addEventListener('touchmove', handleTouchMove, { capture: true, passive: true });
+    window.addEventListener('touchend', handleTouchEnd, { capture: true, passive: true });
+    window.addEventListener('touchcancel', handleTouchEnd, { capture: true, passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true });
     document.addEventListener('pointerleave', handlePointerLeave);
     return () => {
       cancelAnimationFrame(frameId);
-      window.removeEventListener('pointermove', handlePointerMove);
-      window.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('pointermove', handlePointerMove, true);
+      window.removeEventListener('pointerdown', handlePointerDown, true);
+      window.removeEventListener('touchstart', handleTouchStart, true);
+      window.removeEventListener('touchmove', handleTouchMove, true);
+      window.removeEventListener('touchend', handleTouchEnd, true);
+      window.removeEventListener('touchcancel', handleTouchEnd, true);
+      window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('pointerleave', handlePointerLeave);
     };
   }, []);
